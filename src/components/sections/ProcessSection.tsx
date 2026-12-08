@@ -85,8 +85,8 @@ export function ProcessSection() {
           </p>
         </div>
 
-        {/* Protocol Pipeline Selector (Desktop Step Grid) */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-12">
+        {/* Protocol Pipeline Selector (Horizontal Scroll Stepper on Mobile, Grid on Desktop) */}
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-2.5 -mx-6 px-6 pb-3 hide-scrollbar md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 lg:grid-cols-6 md:gap-3 mb-8 md:mb-12">
           {PROTOCOL_STEPS.map((step, idx) => {
             const isSelected = selectedStep === idx;
             const Icon = step.icon;
@@ -95,7 +95,7 @@ export function ProcessSection() {
               <button
                 key={step.num}
                 onClick={() => setSelectedStep(idx)}
-                className={`flex flex-col items-start p-5 rounded-[2px] border text-left transition-all duration-300 relative group cursor-pointer ${
+                className={`flex flex-col items-start p-4 md:p-5 w-[170px] shrink-0 snap-start md:w-auto rounded-[2px] border text-left transition-all duration-300 relative group cursor-pointer ${
                   isSelected
                     ? "bg-[#18181c] border-orange-brand shadow-[0_0_30px_-5px_rgba(255,92,0,0.2)]"
                     : "bg-carbon/40 border-white/8 hover:bg-carbon hover:border-white/20"

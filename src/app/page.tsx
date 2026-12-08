@@ -85,7 +85,7 @@ export default function Home() {
 
           {/* Bottom Metadata Frame */}
           <div 
-            className="absolute bottom-8 left-5 sm:left-8 md:left-12 lg:left-16 xl:left-20 right-5 sm:right-8 md:right-12 lg:right-16 xl:right-20 opacity-0 animate-fade-in-up flex justify-between items-center z-10"
+            className="absolute bottom-20 md:bottom-8 left-5 sm:left-8 md:left-12 lg:left-16 xl:left-20 right-5 sm:right-8 md:right-12 lg:right-16 xl:right-20 opacity-0 animate-fade-in-up flex justify-between items-center z-10"
             style={{ animationDelay: "900ms" }}
           >
             <div className="flex items-center gap-3 shrink-0">
@@ -108,9 +108,9 @@ export default function Home() {
         </section>
         
         {/* Stats / Trust Section */}
-        <section className="relative w-full bg-[#0d0d0e] border-t border-white/5 py-[clamp(80px,8vw,140px)]">
+        <section className="relative w-full bg-[#0d0d0e] border-t border-white/5 py-14 md:py-[clamp(80px,8vw,140px)]">
           <Container>
-            <div className="grid grid-cols-1 md:grid-cols-5 divide-y md:divide-y-0 md:divide-x divide-white/[0.08] text-center w-full">
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-y-8 md:gap-y-0 md:divide-x divide-white/[0.08] text-center w-full">
               
               {/* Stat 1 */}
               <div className="flex flex-col items-center justify-center py-10 md:py-0 px-4">

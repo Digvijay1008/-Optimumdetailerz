@@ -68,12 +68,18 @@ export function InsideOptimumSection() {
           </p>
         </div>
 
-        {/* Block B: Instagram Video Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 w-full mb-16 md:mb-24">
+        {/* Block B: Instagram Video Grid (Horizontal Snap on Mobile, 4-col on Desktop) */}
+        <div className="flex items-center justify-between lg:hidden mb-4">
+          <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-silver">
+            Swipe studio reels →
+          </span>
+          <span className="text-[10px] font-mono text-white/40">4 REELS</span>
+        </div>
+        <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-4 hide-scrollbar lg:mx-0 lg:px-0 lg:pb-0 lg:grid lg:grid-cols-4 lg:gap-6 w-auto lg:w-full mb-14 md:mb-24">
           {posts.map((post) => (
             <div 
               key={post.id}
-              className="group flex flex-col overflow-hidden relative aspect-[9/16] bg-carbon/20 rounded-sm cursor-pointer"
+              className="group flex flex-col overflow-hidden relative w-[70vw] sm:w-[260px] lg:w-auto shrink-0 snap-center aspect-[9/16] bg-carbon/20 rounded-sm cursor-pointer border border-white/5"
               onMouseEnter={(e) => {
                 const video = e.currentTarget.querySelector('video');
                 if (video) video.play().catch(() => {});

@@ -79,13 +79,24 @@ export function ResultsSection() {
             </div>
           </div>
 
-          {/* Block B: Staggered Editorial Portfolio Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+          {/* Block B: Mobile Horizontal Snap Track + Desktop Staggered Grid */}
+          <div className="flex items-center justify-between md:hidden -mb-10">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-silver">
+              Swipe studio deliveries →
+            </span>
+            <Link
+              href="/showroom"
+              className="text-[10px] font-bold uppercase tracking-[0.18em] text-orange-brand"
+            >
+              View All
+            </Link>
+          </div>
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-2 hide-scrollbar md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6 md:overflow-visible w-auto md:w-full">
             {FEATURED_PROJECTS.map((item, idx) => (
               <Link
                 key={idx}
                 href={item.href}
-                className={`group flex flex-col overflow-hidden relative aspect-[4/5] bg-carbon/40 rounded-[2px] cursor-pointer border border-white/8 hover:border-orange-brand/40 transition-colors duration-300 ${
+                className={`group flex flex-col overflow-hidden relative w-[78vw] sm:w-[46vw] md:w-auto shrink-0 snap-center aspect-[4/5] bg-carbon/40 rounded-[2px] cursor-pointer border border-white/8 hover:border-orange-brand/40 transition-colors duration-300 ${
                   item.offset ? 'lg:translate-y-8' : ''
                 }`}
               >

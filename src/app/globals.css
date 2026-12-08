@@ -34,6 +34,7 @@ body {
   color: var(--text-main);
   font-family: var(--font-plus-jakarta), sans-serif;
   overflow-x: hidden;
+  scroll-padding-top: var(--nav-offset);
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
@@ -86,5 +87,14 @@ body {
     height: 1px;
     background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
     pointer-events: none;
+  }
+
+  /* Clean horizontal snap tracks on mobile */
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

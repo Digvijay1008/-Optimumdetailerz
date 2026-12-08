@@ -12,7 +12,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative w-full bg-obsidian pt-24 md:pt-32 pb-8 border-t border-white/5 overflow-hidden">
+    <footer className="relative w-full bg-obsidian pt-20 md:pt-32 pb-24 md:pb-8 border-t border-white/5 overflow-hidden">
       <Container className="px-6 md:px-8 relative z-10">
         
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 mb-24">
