@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Layout Grid */
+  --site-max-width: 1600px;
+  --site-gutter: clamp(24px, 5vw, 96px);
+  --nav-offset: 100px;
+
+  /* Vertical Rhythm Tokens */
+  --section-space-xl: clamp(120px, 10vw, 180px);
+  --section-space-lg: clamp(96px, 8vw, 144px);
+  --section-space-md: clamp(72px, 6vw, 112px);
+
+  /* Existing Colors */
+  --bg-obsidian: #0b0b0c;
+  --bg-carbon: #141416;
+  --bg-elevated: #1a1a1d;
+  --text-main: #f4f4f2;
+  --text-muted: #a6a6a6;
+  --text-subtle: #707075;
+  --accent-orange: #ff5c00;
+  --accent-gold: #d4af37;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-main);
+  font-family: var(--font-plus-jakarta), sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0b0c;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a1a1d;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #707075;
+}
+
+@layer utilities {
+  /* Subtle luxury hairline border */
+  .border-hairline {
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.07);
+  }
+
+  /* Precision surface card */
+  .surface-card {
+    background-color: #141416;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .surface-card:hover {
+    background-color: #1a1a1d;
+    border-color: rgba(255, 255, 255, 0.14);
+  }
+
+  /* Subtle top highlight for luxury cards */
+  .specular-top {
+    position: relative;
+  }
+  .specular-top::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    pointer-events: none;
+  }
+}

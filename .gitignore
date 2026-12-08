@@ -1,0 +1,28 @@
+# Dependencies & Build
+node_modules/
+.next/
+out/
+build/
+
+# Environment & Secrets (NEVER commit real tokens)
+.env
+.env.local
+.env.*.local
+
+# Python / SEO Runtime & Browsers
+.venv/
+.agents/skills/seo/.venv/
+.agents/skills/seo/ms-playwright/
+.agents/skills/seo/runtime-state.json
+__pycache__/
+*.pyc
+
+# Local Agent Cache
+.gemini/
+
+# Logs, Build Info & OS
+*.log
+tsconfig.tsbuildinfo
+build-output*.txt
+.DS_Store
+Thumbs.db
