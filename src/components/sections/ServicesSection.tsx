@@ -140,73 +140,88 @@ export function ServicesSection() {
           })}
         </div>
 
-        {/* Active Service Stage */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center bg-carbon/30 border border-white/8 rounded-[4px] p-5 sm:p-8 lg:p-12">
-          {/* Image Block */}
-          <div className="lg:col-span-7 relative overflow-hidden bg-carbon border border-white/10 rounded-[2px] aspect-[16/10] sm:aspect-[16/10]">
-            <Image
-              key={activeService.id}
-              src={decodeURIComponent(activeService.image)}
-              alt={`${activeService.name} at Optimum Detailerz Mumbai`}
-              fill
-              sizes="(max-width: 1024px) 100vw, 55vw"
-              className="object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.02]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent pointer-events-none" />
-            <div className="absolute bottom-3 left-3 sm:bottom-5 sm:left-5 bg-obsidian/85 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-[2px]">
-              <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-gold-brand">
-                {activeService.specBadge}
-              </span>
-            </div>
-          </div>
-
-          {/* Copy & Actions */}
-          <div className="lg:col-span-5 flex flex-col justify-center">
-            <div className="flex items-center gap-3 mb-4">
-              <span className="text-xs font-mono text-orange-brand tracking-[0.2em]">
-                {activeService.id}
-              </span>
-              <div className="h-[1px] w-10 bg-white/15" />
-              <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-brand">
-                {activeService.name}
-              </span>
-            </div>
-
-            <h3 className="font-display text-[28px] sm:text-[36px] lg:text-[42px] text-soft-white leading-[1.1] mb-6 tracking-tight whitespace-pre-line">
-              {activeService.outcome}
-            </h3>
-
-            <ul className="flex flex-col gap-3 mb-8 border-l border-white/10 pl-5">
-              {activeService.benefits.map((benefit, i) => (
-                <li
-                  key={i}
-                  className="text-[14px] sm:text-[15px] text-silver font-light flex items-center gap-3"
-                >
-                  <span className="w-1.5 h-1.5 bg-orange-brand/70 rounded-full shrink-0" />
-                  {benefit}
-                </li>
-              ))}
-            </ul>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href={activeService.link}
-                className="group inline-flex items-center justify-center gap-2.5 px-5 h-[44px] rounded-[4px] bg-orange-brand text-obsidian text-[11px] font-bold uppercase tracking-[0.15em] hover:bg-orange-brand/90 transition-colors"
+        {/* Active Service Stage (All panels rendered in SSR HTML for crawlability) */}
+        <div>
+          {SERVICES.map((service, idx) => {
+            const isActive = idx === activeIndex;
+            return (
+              <div
+                key={service.id}
+                role="tabpanel"
+                aria-hidden={!isActive}
+                className={
+                  isActive
+                    ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center bg-carbon/30 border border-white/8 rounded-[4px] p-5 sm:p-8 lg:p-12'
+                    : 'hidden'
+                }
               >
-                Explore {activeService.shortName}
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-              </Link>
+                {/* Image Block */}
+                <div className="lg:col-span-7 relative overflow-hidden bg-carbon border border-white/10 rounded-[2px] aspect-[16/10] sm:aspect-[16/10]">
+                  <Image
+                    src={decodeURIComponent(service.image)}
+                    alt={`${service.name} at Optimum Detailerz Mumbai`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    className="object-cover object-center transition-transform duration-700 ease-out hover:scale-[1.02]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute bottom-3 left-3 sm:bottom-5 sm:left-5 bg-obsidian/85 backdrop-blur-md border border-white/10 px-3 py-1.5 rounded-[2px]">
+                    <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-gold-brand">
+                      {service.specBadge}
+                    </span>
+                  </div>
+                </div>
 
-              <button
-                type="button"
-                onClick={() => openConsultation(activeService.consultKey)}
-                className="inline-flex items-center justify-center gap-2 px-5 h-[44px] rounded-[4px] border border-white/15 text-soft-white hover:border-orange-brand/60 text-[11px] font-bold uppercase tracking-[0.15em] transition-colors"
-              >
-                <Calendar className="w-3.5 h-3.5 text-orange-brand" />
-                Enquire
-              </button>
-            </div>
-          </div>
+                {/* Copy & Actions */}
+                <div className="lg:col-span-5 flex flex-col justify-center">
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="text-xs font-mono text-orange-brand tracking-[0.2em]">
+                      {service.id}
+                    </span>
+                    <div className="h-[1px] w-10 bg-white/15" />
+                    <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-brand">
+                      {service.name}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-[28px] sm:text-[36px] lg:text-[42px] text-soft-white leading-[1.1] mb-6 tracking-tight whitespace-pre-line">
+                    {service.outcome}
+                  </h3>
+
+                  <ul className="flex flex-col gap-3 mb-8 border-l border-white/10 pl-5">
+                    {service.benefits.map((benefit, i) => (
+                      <li
+                        key={i}
+                        className="text-[14px] sm:text-[15px] text-silver font-light flex items-center gap-3"
+                      >
+                        <span className="w-1.5 h-1.5 bg-orange-brand/70 rounded-full shrink-0" />
+                        {benefit}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <Link
+                      href={service.link}
+                      className="group inline-flex items-center justify-center gap-2.5 px-5 h-[44px] rounded-[4px] bg-orange-brand text-obsidian text-[11px] font-bold uppercase tracking-[0.15em] hover:bg-orange-brand/90 transition-colors"
+                    >
+                      Explore {service.shortName}
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => openConsultation(service.consultKey)}
+                      className="inline-flex items-center justify-center gap-2 px-5 h-[44px] rounded-[4px] border border-white/15 text-soft-white hover:border-orange-brand/60 text-[11px] font-bold uppercase tracking-[0.15em] transition-colors"
+                    >
+                      <Calendar className="w-3.5 h-3.5 text-orange-brand" />
+                      Enquire
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </Container>
     </section>

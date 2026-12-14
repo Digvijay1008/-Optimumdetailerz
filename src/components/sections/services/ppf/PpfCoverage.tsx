@@ -50,6 +50,51 @@ export function PpfCoverage() {
 
         </div>
 
+        {/* Semantic AEO Coverage Matrix */}
+        <div className="max-w-4xl mx-auto mt-12 overflow-x-auto border border-white/10 bg-carbon/30">
+          <table className="w-full text-left border-collapse">
+            <caption className="sr-only">
+              Comparison of High-Impact Front PPF vs Full Body PPF in Mumbai
+            </caption>
+            <thead>
+              <tr className="border-b border-white/10 bg-elevated/60">
+                <th scope="col" className="py-4 px-5 text-[11px] font-bold uppercase tracking-[0.18em] text-muted-silver">
+                  Coverage Aspect
+                </th>
+                <th scope="col" className="py-4 px-5 text-[11px] font-bold uppercase tracking-[0.18em] text-gold-brand">
+                  High-Impact / Front PPF
+                </th>
+                <th scope="col" className="py-4 px-5 text-[11px] font-bold uppercase tracking-[0.18em] text-orange-brand">
+                  Full Body PPF
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/5 text-[14px]">
+              <tr>
+                <th scope="row" className="py-4 px-5 font-medium text-soft-white whitespace-nowrap">
+                  Protected Panels
+                </th>
+                <td className="py-4 px-5 text-silver font-light">Front bumper, bonnet, front fenders &amp; ORVMs</td>
+                <td className="py-4 px-5 text-silver font-light">Every exterior painted panel, doors, roof &amp; rear bumper</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-4 px-5 font-medium text-soft-white whitespace-nowrap">
+                  Best Suited For
+                </th>
+                <td className="py-4 px-5 text-silver font-light">Expressway commuters guarding against stone chips</td>
+                <td className="py-4 px-5 text-silver font-light">New cars, tight Mumbai parking &amp; tight traffic scrapes</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-4 px-5 font-medium text-soft-white whitespace-nowrap">
+                  Finish Uniformity
+                </th>
+                <td className="py-4 px-5 text-silver font-light">High-gloss TPU blended with adjacent bare clearcoat</td>
+                <td className="py-4 px-5 text-silver font-light">Uniform gloss or full-body matte transformation</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
       </Container>
     </section>
   );

@@ -183,6 +183,11 @@ export function Navbar() {
                   sub: "Honest protection expectations",
                   href: "/transparency",
                 },
+                {
+                  label: "Detailing Journal",
+                  sub: "PPF, ceramic & monsoon guides",
+                  href: "/blog",
+                },
               ].map((item) => {
                 const isActive = pathname === item.href;
                 return (

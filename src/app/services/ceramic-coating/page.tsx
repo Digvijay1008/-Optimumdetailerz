@@ -18,13 +18,13 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { buildBreadcrumbSchema, buildServiceSchema } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: "Ceramic Coating in Mumbai | Paint Prep & Gloss — Optimum Detailerz",
+  title: "Ceramic Coating in Mumbai | Optimum Detailerz",
   description: "Multi-stage paint correction and ceramic coating in Mumbai. Deep gloss, UV defense, and chemical resistance built for coastal humidity and monsoon driving.",
   alternates: {
     canonical: "/services/ceramic-coating",
   },
   openGraph: {
-    title: "Ceramic Coating in Mumbai | Paint Prep & Gloss — Optimum Detailerz",
+    title: "Ceramic Coating in Mumbai | Optimum Detailerz",
     description: "Multi-stage paint correction and ceramic coating in Mumbai. Deep gloss, UV defense, and chemical resistance built for coastal humidity and monsoon driving.",
     url: "/services/ceramic-coating",
     images: [

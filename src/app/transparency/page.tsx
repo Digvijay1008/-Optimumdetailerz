@@ -11,13 +11,13 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { buildBreadcrumbSchema, buildWebPageSchema } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: "The Detailer's Truth | Honest PPF & Ceramic Guide — Optimum Detailerz",
+  title: "The Detailer's Truth | Honest Car Care — Optimum Detailerz",
   description: "Before you buy PPF or ceramic coating in Mumbai, learn what coatings cannot do, why paint prep matters, and how to spot inflated warranty claims.",
   alternates: {
     canonical: "/transparency",
   },
   openGraph: {
-    title: "The Detailer's Truth | Honest PPF & Ceramic Guide — Optimum Detailerz",
+    title: "The Detailer's Truth | Honest Car Care — Optimum Detailerz",
     description: "Before you buy PPF or ceramic coating in Mumbai, learn what coatings cannot do, why paint prep matters, and how to spot inflated warranty claims.",
     url: "/transparency",
     images: [

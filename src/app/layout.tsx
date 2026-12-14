@@ -19,14 +19,14 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://optimumdetailerz.com"),
-  title: "Optimum Detailerz Mumbai | Car Detailing, PPF & Ceramic Coating",
+  title: "Optimum Detailerz Mumbai | Car Detailing, PPF & Ceramic",
   description:
     "Precision car detailing, BASF RODIM PPF, ceramic coating, and multi-stage paint correction in Chembur East, Mumbai. Real studio work, zero hype.",
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Optimum Detailerz Mumbai | Car Detailing, PPF & Ceramic Coating",
+    title: "Optimum Detailerz Mumbai | Car Detailing, PPF & Ceramic",
     description:
       "Precision car detailing, BASF RODIM PPF, ceramic coating, and multi-stage paint correction in Chembur East, Mumbai.",
     url: "/",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Optimum Detailerz Mumbai | Car Detailing, PPF & Ceramic Coating",
+    title: "Optimum Detailerz Mumbai | Car Detailing, PPF & Ceramic",
     description:
       "Precision car detailing, BASF RODIM PPF, ceramic coating, and multi-stage paint correction in Chembur East, Mumbai.",
     images: ["/assets/cars/Rolls%20Royce%20to/Rolls_Royce_to_4.jpg"],

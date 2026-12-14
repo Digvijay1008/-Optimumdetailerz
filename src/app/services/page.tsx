@@ -14,13 +14,13 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { buildBreadcrumbSchema, buildWebPageSchema } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: "PPF, Ceramic & Detailing Services Mumbai | Optimum Detailerz",
+  title: "PPF, Ceramic & Detailing Mumbai | Optimum Detailerz",
   description: "Compare Paint Protection Film (PPF), Ceramic Coating, Multi-Stage Paint Correction, and Restoration Detailing in Mumbai. Honest guidance on what each protects.",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
-    title: "PPF, Ceramic & Detailing Services Mumbai | Optimum Detailerz",
+    title: "PPF, Ceramic & Detailing Mumbai | Optimum Detailerz",
     description: "Compare Paint Protection Film (PPF), Ceramic Coating, Multi-Stage Paint Correction, and Restoration Detailing in Mumbai.",
     url: "/services",
     images: [

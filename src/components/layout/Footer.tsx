@@ -63,6 +63,7 @@ export function Footer() {
                 <li><a href="/services" className="text-[13px] text-silver hover:text-soft-white transition-colors">Services</a></li>
                 <li><a href="/showroom" className="text-[13px] text-silver hover:text-soft-white transition-colors">Showroom</a></li>
                 <li><a href="/transparency" className="text-[13px] text-silver hover:text-soft-white transition-colors">The Detailer's Truth</a></li>
+                <li><a href="/blog" className="text-[13px] text-silver hover:text-soft-white transition-colors">Detailing Journal</a></li>
               </ul>
             </div>
 
@@ -70,8 +71,8 @@ export function Footer() {
             <div className="flex flex-col">
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-brand mb-6">Services</span>
               <ul className="flex flex-col gap-4">
-                <li><a href="/services#ppf" className="text-[13px] text-silver hover:text-soft-white transition-colors">Paint Protection Film</a></li>
-                <li><a href="/services#coatings" className="text-[13px] text-silver hover:text-soft-white transition-colors">Ceramic Coatings</a></li>
+                <li><a href="/services/ppf" className="text-[13px] text-silver hover:text-soft-white transition-colors">Paint Protection Film</a></li>
+                <li><a href="/services/ceramic-coating" className="text-[13px] text-silver hover:text-soft-white transition-colors">Ceramic Coatings</a></li>
                 <li><a href="/services#paint-correction" className="text-[13px] text-silver hover:text-soft-white transition-colors">Paint Correction</a></li>
                 <li><a href="/services#detailing" className="text-[13px] text-silver hover:text-soft-white transition-colors">Restoration Detailing</a></li>
               </ul>
@@ -95,8 +96,9 @@ export function Footer() {
             <div className="flex flex-col">
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-brand mb-6">Follow</span>
               <ul className="flex flex-col gap-4">
-                <li><a href="https://instagram.com/optimum_detailerz" target="_blank" rel="noreferrer" className="text-[13px] text-silver hover:text-soft-white transition-colors">Instagram</a></li>
-                <li><a href="https://maps.app.goo.gl/BmZtSp1fGor5b3CK9" target="_blank" rel="noreferrer" className="text-[13px] text-silver hover:text-soft-white transition-colors">Google Reviews</a></li>
+                <li><a href="https://www.instagram.com/optimum_detailerz/" target="_blank" rel="noreferrer" className="text-[13px] text-silver hover:text-soft-white transition-colors">Instagram</a></li>
+                <li><a href="https://www.facebook.com/optimumdetailerz/" target="_blank" rel="noreferrer" className="text-[13px] text-silver hover:text-soft-white transition-colors">Facebook</a></li>
+                <li><a href="https://www.google.com/maps/place/Optimum+Detailerz/@19.0315175,72.8847891,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7c8a5b2f8acb1:0xade4348369aef177!8m2!3d19.0315175!4d72.887364!16s%2Fg%2F11clt18wvr" target="_blank" rel="noreferrer" className="text-[13px] text-silver hover:text-soft-white transition-colors">Google Reviews</a></li>
               </ul>
             </div>
 
