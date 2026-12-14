@@ -1,6 +1,8 @@
 import { MetadataRoute } from 'next';
 import { BLOG_POSTS } from '@/data/blog';
 
+export const dynamic = 'force-static';
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://optimumdetailerz.com';
   const lastModified = new Date().toISOString();
