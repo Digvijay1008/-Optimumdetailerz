@@ -125,7 +125,7 @@ export function buildServiceSchema(params: {
 }
 
 export function buildWebPageSchema(params: {
-  type?: 'WebPage' | 'CollectionPage';
+  type?: 'WebPage' | 'CollectionPage' | 'ContactPage';
   name: string;
   description: string;
   path: string;
