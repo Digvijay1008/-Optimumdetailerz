@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useConsultation } from '../providers/ConsultationProvider';
 import { X, ArrowRight, ArrowLeft } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 
 type Step = 1 | 2 | 3 | 'success';
 
@@ -37,6 +38,16 @@ export function ConsultationModal() {
   const [step, setStep] = useState<Step>(1);
   const [formData, setFormData] = useState<FormData>(INITIAL_DATA);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [phoneError, setPhoneError] = useState('');
+
+  // Body scroll lock
+  useEffect(() => {
+    if (!isOpen) return;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isOpen]);
 
   // Handle escape key
   useEffect(() => {
@@ -60,16 +71,8 @@ export function ConsultationModal() {
   if (!isOpen) return null;
 
   const handleClose = () => {
-    // Only warn if they've typed meaningful data (Step 2 or 3)
-    if (step === 2 || step === 3) {
-      if (formData.carModel || formData.name || formData.mobile) {
-        if (!window.confirm('Are you sure you want to close? Your progress will be lost.')) {
-          return;
-        }
-      }
-    }
+    setPhoneError('');
     closeConsultation();
-    // Reset after animation
     setTimeout(() => {
       setStep(1);
       setFormData(INITIAL_DATA);
@@ -77,30 +80,28 @@ export function ConsultationModal() {
   };
 
   const goToStep = (nextStep: Step) => {
+    setPhoneError('');
     setIsTransitioning(true);
     setTimeout(() => {
       setStep(nextStep);
       setIsTransitioning(false);
-    }, 150); // Fast half-transition
+    }, 150);
   };
 
   const updateForm = (key: keyof FormData, value: string) => {
+    if (key === 'mobile') setPhoneError('');
     setFormData(prev => ({ ...prev, [key]: value }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // Basic India Mobile Validation (10 digits)
+
     const phoneRegex = /^[0-9]{10}$/;
     if (!phoneRegex.test(formData.mobile.replace(/\s+/g, ''))) {
-      alert('Please enter a valid 10-digit mobile number.');
+      setPhoneError('Please enter a valid 10-digit Indian mobile number.');
       return;
     }
 
-    console.log('--- LEAD DATA SUBMITTED ---');
-    console.log(JSON.stringify({ ...formData, submittedAt: new Date().toISOString() }, null, 2));
-    
     goToStep('success');
   };
 
@@ -289,10 +290,14 @@ export function ConsultationModal() {
                     <input 
                       type="tel"
                       required
+                      placeholder="10-digit number"
                       value={formData.mobile}
                       onChange={(e) => updateForm('mobile', e.target.value)}
-                      className="w-full bg-carbon/50 border border-white/10 px-6 py-4 text-soft-white focus:outline-none focus:border-orange-brand/50 transition-colors rounded-none"
+                      className="w-full bg-carbon/50 border border-white/10 px-6 py-4 text-soft-white focus:outline-none focus:border-orange-brand/60 transition-colors rounded-[2px]"
                     />
+                    {phoneError && (
+                      <p className="text-[12px] text-orange-brand font-medium">{phoneError}</p>
+                    )}
                   </div>
                 </div>
 
@@ -342,9 +347,8 @@ export function ConsultationModal() {
           {/* SUCCESS STATE */}
           {step === 'success' && (
             <div className="flex flex-col items-center text-center py-12 max-w-xl mx-auto">
-              <div className="w-16 h-16 border border-white/10 rounded-full flex items-center justify-center mb-8 relative">
-                <div className="absolute inset-0 border border-orange-brand/50 rounded-full animate-ping opacity-20" />
-                <div className="w-2 h-2 bg-gold-brand rounded-full" />
+              <div className="w-16 h-16 border border-orange-brand/40 bg-orange-brand/10 rounded-full flex items-center justify-center mb-8">
+                <div className="w-2.5 h-2.5 bg-gold-brand rounded-full" />
               </div>
               
               <h2 className="text-[11px] font-bold uppercase tracking-[0.2em] text-orange-brand mb-4">Request Received</h2>
@@ -356,8 +360,9 @@ export function ConsultationModal() {
 
               <button
                 onClick={handleWhatsAppDirect}
-                className="group inline-flex items-center justify-center gap-3 bg-white text-obsidian px-8 py-4 text-[12px] font-bold uppercase tracking-[0.15em] hover:bg-[#25D366] hover:text-white transition-all duration-300 w-full sm:w-auto"
+                className="group inline-flex items-center justify-center gap-3 bg-white text-obsidian px-8 py-4 rounded-full text-[12px] font-bold uppercase tracking-[0.15em] hover:bg-[#25D366] hover:text-white transition-all duration-300 w-full sm:w-auto"
               >
+                <WhatsAppIcon className="w-4 h-4 text-[#25D366] group-hover:text-white transition-colors" />
                 Continue on WhatsApp
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
@@ -376,8 +381,9 @@ export function ConsultationModal() {
             <span className="text-[13px] text-silver font-light">Prefer talking directly?</span>
             <button 
               onClick={() => window.open('https://wa.me/919795699699', '_blank')}
-              className="text-[11px] font-bold uppercase tracking-[0.15em] text-gold-brand hover:text-soft-white transition-colors flex items-center gap-2"
+              className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#D99036] hover:text-soft-white transition-colors flex items-center gap-2"
             >
+              <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
               WhatsApp Optimum <ArrowRight className="w-3 h-3" />
             </button>
           </div>

@@ -32,19 +32,6 @@ export interface ShowroomProject {
 
 const tier1Projects: ShowroomProject[] = [
   {
-    id: 'rolls-royce-ghost',
-    brand: 'Rolls-Royce',
-    model: 'Ghost',
-    services: ['ceramic', 'detailing'],
-    tier: 1,
-    featured: true,
-    coverImage: '/assets/cars/Rolls%20Royce%20to/Rolls_Royce_to_4.jpg',
-    images: Array.from({ length: 13 }, (_, i) =>
-      `/assets/cars/Rolls%20Royce%20to/Rolls_Royce_to_${i + 1}.jpg`
-    ),
-    folderKey: 'Rolls Royce to',
-  },
-  {
     id: 'range-rover-autobiography',
     brand: 'Land Rover',
     model: 'Range Rover Autobiography',
@@ -52,7 +39,7 @@ const tier1Projects: ShowroomProject[] = [
     services: ['ppf', 'ceramic', 'suncontrol'],
     tier: 1,
     featured: true,
-    coverImage: '/assets/cars/Range%20Rover%20Autobiography/Range_Rover_Autobiography_3.jpg',
+    coverImage: '/assets/cars/Range%20Rover%20Autobiography/Range_Rover_Autobiography_10.jpg',
     images: Array.from({ length: 10 }, (_, i) =>
       `/assets/cars/Range%20Rover%20Autobiography/Range_Rover_Autobiography_${i + 1}.jpg`
     ),
@@ -66,8 +53,8 @@ const tier1Projects: ShowroomProject[] = [
     tier: 1,
     featured: true,
     coverImage: '/assets/cars/Range%20Rover%20Detailed/Range_Rover_Detailed_2.jpg',
-    images: Array.from({ length: 10 }, (_, i) =>
-      `/assets/cars/Range%20Rover%20Detailed/Range_Rover_Detailed_${i + 1}.jpg`
+    images: [2, 3, 4, 5, 6, 7, 8, 9, 10].map(
+      (n) => `/assets/cars/Range%20Rover%20Detailed/Range_Rover_Detailed_${n}.jpg`
     ),
     folderKey: 'Range Rover Detailed',
   },
@@ -91,39 +78,11 @@ const tier1Projects: ShowroomProject[] = [
     services: ['ppf', 'ceramic', 'suncontrol'],
     tier: 1,
     featured: false,
-    coverImage: '/assets/cars/Hyundai%20IONIQ5/Hyundai_IONIQ5_1.jpg',
-    images: Array.from({ length: 12 }, (_, i) =>
-      `/assets/cars/Hyundai%20IONIQ5/Hyundai_IONIQ5_${i + 1}.jpg`
+    coverImage: '/assets/cars/Hyundai%20IONIQ5/Hyundai_IONIQ5_23.jpg',
+    images: [5, 7, 9, 11, 13, 15, 19, 21, 23].map(
+      (n) => `/assets/cars/Hyundai%20IONIQ5/Hyundai_IONIQ5_${n}.jpg`
     ),
     folderKey: 'Hyundai IONIQ5',
-  },
-  {
-    id: 'kia-seltos',
-    brand: 'KIA',
-    model: 'Seltos',
-    colour: 'Pewter Olive',
-    services: ['ppf', 'ceramic', 'suncontrol'],
-    tier: 1,
-    featured: false,
-    coverImage: '/assets/cars/Kia%20Seltos/Kia_Seltos_1.jpg',
-    images: Array.from({ length: 9 }, (_, i) =>
-      `/assets/cars/Kia%20Seltos/Kia_Seltos_${i + 1}.jpg`
-    ),
-    folderKey: 'Kia Seltos',
-  },
-  {
-    id: 'tata-safari',
-    brand: 'TATA',
-    model: 'Safari',
-    colour: 'Cosmic Gold',
-    services: ['ppf', 'detailing'],
-    tier: 1,
-    featured: false,
-    coverImage: '/assets/cars/TATA%20Safari%20very/TATA_Safari_very_1.jpg',
-    images: Array.from({ length: 9 }, (_, i) =>
-      `/assets/cars/TATA%20Safari%20very/TATA_Safari_very_${i + 1}.jpg`
-    ),
-    folderKey: 'TATA Safari very',
   },
   {
     id: 'mercedes-gls450d',
@@ -132,9 +91,9 @@ const tier1Projects: ShowroomProject[] = [
     services: ['ceramic', 'detailing'],
     tier: 1,
     featured: false,
-    coverImage: '/assets/cars/Mercedes%20Benz%20GLS450d/Mercedes_Benz_GLS450d_1.jpg',
-    images: Array.from({ length: 9 }, (_, i) =>
-      `/assets/cars/Mercedes%20Benz%20GLS450d/Mercedes_Benz_GLS450d_${i + 1}.jpg`
+    coverImage: '/assets/cars/Mercedes%20Benz%20GLS450d/Mercedes_Benz_GLS450d_5.jpg',
+    images: [3, 5, 7, 9, 11, 13, 17].map(
+      (n) => `/assets/cars/Mercedes%20Benz%20GLS450d/Mercedes_Benz_GLS450d_${n}.jpg`
     ),
     folderKey: 'Mercedes Benz GLS450d',
   },
@@ -145,9 +104,9 @@ const tier1Projects: ShowroomProject[] = [
     services: ['detailing'],
     tier: 1,
     featured: false,
-    coverImage: '/assets/cars/Toyota%20Corolla%20Altis/Toyota_Corolla_Altis_1.jpg',
-    images: Array.from({ length: 7 }, (_, i) =>
-      `/assets/cars/Toyota%20Corolla%20Altis/Toyota_Corolla_Altis_${i + 1}.jpg`
+    coverImage: '/assets/cars/Toyota%20Corolla%20Altis/Toyota_Corolla_Altis_3.jpg',
+    images: [1, 3, 5, 7, 9, 11, 13].map(
+      (n) => `/assets/cars/Toyota%20Corolla%20Altis/Toyota_Corolla_Altis_${n}.jpg`
     ),
     folderKey: 'Toyota Corolla Altis',
   },
@@ -242,17 +201,19 @@ const tier2Projects: ShowroomProject[] = [
     tier: 2,
     featured: false,
     coverImage: '/assets/cars/Audi%20Q8/Audi_Q8_4.webp',
-    images: Array.from({ length: 20 }, (_, i) =>
-      `/assets/cars/Audi%20Q8/Audi_Q8_${i + 1}.webp`
-    ),
+    images: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20].map((n) => {
+      const ext = [3, 5, 6, 7, 8, 16].includes(n) ? 'jpg' : 'webp';
+      return `/assets/cars/Audi%20Q8/Audi_Q8_${n}.${ext}`;
+    }),
     folderKey: 'Audi Q8',
   },
   {
     id: 'bmw-project-a',
     brand: 'BMW',
+    model: 'X5',
     services: [],
     tier: 2,
-    featured: false,
+    featured: true,
     coverImage: '/assets/cars/BMW%20bmwgram%20bmwm/BMW_bmwgram_bmwm_11.jpg',
     images: Array.from({ length: 16 }, (_, i) =>
       `/assets/cars/BMW%20bmwgram%20bmwm/BMW_bmwgram_bmwm_${i + 1}.jpg`
@@ -262,6 +223,7 @@ const tier2Projects: ShowroomProject[] = [
   {
     id: 'bmw-project-b',
     brand: 'BMW',
+    model: '3 Series',
     services: [],
     tier: 2,
     featured: false,
@@ -272,9 +234,35 @@ const tier2Projects: ShowroomProject[] = [
     folderKey: 'BMW mumbai luxurycars',
   },
   {
+    id: 'kia-sonet',
+    brand: 'KIA',
+    model: 'Sonet',
+    services: [],
+    tier: 2,
+    featured: false,
+    coverImage: '/assets/cars/Rolls%20Royce%20to/Rolls_Royce_to_4.jpg',
+    images: Array.from({ length: 13 }, (_, i) =>
+      `/assets/cars/Rolls%20Royce%20to/Rolls_Royce_to_${i + 1}.jpg`
+    ),
+    folderKey: 'Rolls Royce to',
+  },
+  {
+    id: 'mahindra-xuv700',
+    brand: 'Mahindra',
+    model: 'XUV700',
+    services: [],
+    tier: 2,
+    featured: false,
+    coverImage: '/assets/cars/Kia%20Seltos/KIA_Seltos_9.jpg',
+    images: [3, 5, 7, 9, 11, 13, 15, 17].map(
+      (n) => `/assets/cars/Kia%20Seltos/KIA_Seltos_${n}.jpg`
+    ),
+    folderKey: 'Kia Seltos',
+  },
+  {
     id: 'mahindra-scorpion-n',
     brand: 'Mahindra',
-    model: 'ScorpioN',
+    model: 'Scorpio-N',
     services: [],
     tier: 2,
     featured: false,
@@ -318,9 +306,10 @@ const tier2Projects: ShowroomProject[] = [
     tier: 2,
     featured: false,
     coverImage: '/assets/cars/Toyota%20Innova%20Hycross/Toyota_Innova_Hycross_4.jpg',
-    images: Array.from({ length: 20 }, (_, i) =>
-      `/assets/cars/Toyota%20Innova%20Hycross/Toyota_Innova_Hycross_${i + 1}.jpg`
-    ),
+    images: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21].map((n) => {
+      const ext = n >= 19 ? 'webp' : 'jpg';
+      return `/assets/cars/Toyota%20Innova%20Hycross/Toyota_Innova_Hycross_${n}.${ext}`;
+    }),
     folderKey: 'Toyota Innova Hycross',
   },
   {
@@ -330,9 +319,9 @@ const tier2Projects: ShowroomProject[] = [
     services: [],
     tier: 2,
     featured: false,
-    coverImage: '/assets/cars/TATA%20Harrier/TATA_Harrier_3.jpg',
-    images: Array.from({ length: 11 }, (_, i) =>
-      `/assets/cars/TATA%20Harrier/TATA_Harrier_${i + 1}.jpg`
+    coverImage: '/assets/cars/TATA%20Harrier/TATA_Harrier_4.jpg',
+    images: [3, 4, 5, 6, 7, 8, 9, 10, 11].map(
+      (n) => `/assets/cars/TATA%20Harrier/TATA_Harrier_${n}.jpg`
     ),
     folderKey: 'TATA Harrier',
   },
@@ -382,9 +371,9 @@ const tier2Projects: ShowroomProject[] = [
     services: [],
     tier: 2,
     featured: false,
-    coverImage: '/assets/cars/Toyota%20Camry%20Hybrid/Toyota_Camry_Hybrid_2.webp',
-    images: Array.from({ length: 10 }, (_, i) =>
-      `/assets/cars/Toyota%20Camry%20Hybrid/Toyota_Camry_Hybrid_${i + 1}.webp`
+    coverImage: '/assets/cars/Toyota%20Camry%20Hybrid/Toyota_Camry_Hybrid_3.webp',
+    images: [3, 4, 5, 6, 7, 8, 9, 10].map(
+      (n) => `/assets/cars/Toyota%20Camry%20Hybrid/Toyota_Camry_Hybrid_${n}.webp`
     ),
     folderKey: 'Toyota Camry Hybrid',
   },
@@ -412,7 +401,6 @@ export const SERVICE_LABELS: Record<ServiceTag, string> = {
 // Brand filter list (derived from real data only)
 export const BRANDS = [
   'All',
-  'Rolls-Royce',
   'Mercedes-Benz',
   'Land Rover',
   'BMW',

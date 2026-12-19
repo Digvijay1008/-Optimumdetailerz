@@ -9,21 +9,20 @@ export function PpfHero() {
   const { openConsultation } = useConsultation();
 
   return (
-    <section className="relative w-full min-h-[65vh] md:min-h-[75vh] flex items-center overflow-hidden bg-[#0a0a0b] pt-24">
+    <section className="relative w-full min-h-[70vh] md:min-h-[78vh] flex items-center overflow-hidden bg-[#090A0B] pt-28 md:pt-36 pb-16 md:pb-24">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-[url('/assets/cars/Toyota%20Fortuner/Toyota_Fortuner_3.jpg')] bg-cover bg-center opacity-40 scale-105" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0b] via-[#0a0a0b]/60 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0b] via-[#0a0a0b]/80 to-transparent md:to-[#0a0a0b]/20" />
+        <div className="absolute inset-0 bg-[url('/assets/cars/Toyota%20Fortuner/Toyota_Fortuner_3.jpg')] bg-cover bg-center opacity-40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#090A0B] via-[#090A0B]/60 to-[#090A0B]/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#090A0B] via-[#090A0B]/80 to-transparent md:to-[#090A0B]/20" />
       </div>
 
       <Container className="relative z-10 px-6 md:px-8">
-        <div className="max-w-3xl flex flex-col items-start pt-12 md:pt-0">
+        <div className="max-w-3xl flex flex-col items-start">
           
-          <div className="flex items-center gap-4 mb-8 opacity-0 animate-fade-in-up" style={{ animationDelay: '100ms', animationFillMode: 'forwards' }}>
-            <div className="w-8 h-[1px] bg-orange-brand" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-orange-brand">
-              Paint Protection Film
+          <div className="flex items-center gap-3 mb-6 opacity-0 animate-fade-in-up" style={{ animationDelay: '100ms', animationFillMode: 'forwards' }}>
+            <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#D99036]">
+              Paint Protection Film · Mumbai
             </span>
           </div>
 
@@ -48,7 +47,7 @@ export function PpfHero() {
           >
             <button 
               onClick={() => openConsultation('PPF')}
-              className="group flex items-center justify-center gap-3 bg-orange-brand text-soft-white px-8 h-[52px] rounded-[4px] text-[11px] font-bold uppercase tracking-[0.1em] hover:bg-[#ff6a1a] transition-all duration-300 shadow-sm"
+              className="group flex items-center justify-center gap-3 bg-[#D99036] text-[#090A0B] px-8 h-[52px] rounded-full text-[11px] font-bold uppercase tracking-[0.1em] hover:bg-[#BD762D] transition-all duration-300 shadow-sm"
             >
               <span>Discuss PPF</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

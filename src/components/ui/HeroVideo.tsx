@@ -1,45 +1,30 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 export function HeroVideo() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [shouldPlay, setShouldPlay] = useState(false);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    const video = videoRef.current;
+    if (!video || prefersReducedMotion) return;
 
-    // Play video after critical initial rendering is done
-    const handlePlay = () => {
-      setShouldPlay(true);
-    };
-
-    // Use requestIdleCallback or a timeout to delay the video request
-    if ('requestIdleCallback' in window) {
-      (window as any).requestIdleCallback(() => {
-        handlePlay();
-      }, { timeout: 2000 });
-    } else {
-      setTimeout(handlePlay, 1000);
-    }
+    video.play().catch(() => {
+      // Autoplay blocked by browser power-saver; poster remains visible cleanly.
+    });
   }, []);
-
-  useEffect(() => {
-    if (shouldPlay && videoRef.current) {
-      videoRef.current.play().catch((err) => {
-        console.warn('Video autoplay prevented:', err);
-      });
-    }
-  }, [shouldPlay]);
 
   return (
     <video
       ref={videoRef}
+      autoPlay
       loop
       muted
       playsInline
-      preload="none"
+      preload="metadata"
       poster="/videos/hero-poster.jpg"
       className="w-full h-full object-cover object-center"
     >

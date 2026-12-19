@@ -9,19 +9,22 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: "#0B0B0C",
-        carbon: "#141416",
-        elevated: "#1A1A1D",
-        "soft-white": "#F4F4F2",
-        silver: "#A6A6A6",
-        "muted-silver": "#707075",
+        obsidian: "#0F1215",
+        carbon: "#161A1F",
+        elevated: "#1E2329",
+        chalk: "#EEEDE8",
+        "chalk-ink": "#14171A",
+        "chalk-muted": "#525861",
+        "soft-white": "#F4F3EF",
+        silver: "#A8AEB6",
+        "muted-silver": "#7E858F",
         orange: {
-          brand: "#FF5C00",
-          hover: "#E05200",
+          brand: "#C45A2C",
+          hover: "#B04E23",
         },
         gold: {
-          brand: "#D4AF37",
-          muted: "rgba(212, 175, 55, 0.4)",
+          brand: "#C5A56A",
+          muted: "rgba(197, 165, 106, 0.35)",
         },
       },
       fontFamily: {

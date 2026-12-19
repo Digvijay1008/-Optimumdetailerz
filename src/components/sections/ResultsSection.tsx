@@ -1,144 +1,249 @@
-import React from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { Container } from '../ui/Container';
-import { ArrowRight } from 'lucide-react';
+"use client";
+
+import React, { useEffect, useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Container } from "../ui/Container";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const FEATURED_PROJECTS = [
   {
-    title: 'Rolls-Royce Ghost',
-    service: 'Ceramic Coating & Paint Correction',
-    image: '/assets/cars/Rolls Royce to/Rolls_Royce_to_1.jpg',
-    href: '/showroom',
-    offset: false,
+    vehicle: "Mercedes-Maybach S-Class",
+    category: "Chembur Studio Archive",
+    image: "/assets/cars/porsche audi ferrari/porsche_audi_ferrari_19.jpg",
+    alt: "Black Mercedes-Maybach S-Class front grille and hood gloss at Optimum Detailerz Mumbai",
+    href: "/showroom",
+    spanClass: "md:col-span-7",
+    aspectClass: "aspect-[4/5] sm:aspect-[16/10]",
+    imgPos: "object-center",
   },
   {
-    title: 'BMW M Series',
-    service: 'BASF RODIM PPF Installation',
-    image: '/assets/cars/BMW bmwgram bmwm/BMW_bmwgram_bmwm_11.jpg',
-    href: '/showroom',
-    offset: true,
+    vehicle: "BMW X5",
+    category: "Chembur Bay Archive",
+    image: "/assets/cars/BMW X5/BMW_X5_1.jpg",
+    alt: "Silver BMW X5 under overhead studio inspection lighting at Optimum Detailerz",
+    href: "/showroom",
+    spanClass: "md:col-span-5",
+    aspectClass: "aspect-[4/5] sm:aspect-[4/3] md:aspect-auto md:h-full",
+    imgPos: "object-center",
   },
   {
-    title: 'Mercedes-Benz E220d',
-    service: 'Multi-Stage Correction & Coating',
-    image: '/assets/cars/Mercedes Benz E220d/Mercedes_Benz_E220d_1.jpg',
-    href: '/showroom',
-    offset: false,
+    vehicle: "BMW 3 Series",
+    category: "Mumbai Studio Delivery",
+    image: "/assets/cars/BMW mumbai luxurycars/BMW_mumbai_luxurycars_4.jpg",
+    alt: "Dark blue BMW 3 Series finished at Optimum Detailerz Mumbai",
+    href: "/showroom",
+    spanClass: "md:col-span-5",
+    aspectClass: "aspect-[4/5] sm:aspect-[4/3] md:aspect-auto md:h-full",
+    imgPos: "object-center",
   },
   {
-    title: 'Audi Q8',
-    service: 'Full-Body Self-Healing Film',
-    image: '/assets/cars/Audi Q8/Audi_Q8_1.webp',
-    href: '/showroom',
-    offset: true,
+    vehicle: "Range Rover Autobiography",
+    category: "PPF · Ceramic · Sun Control",
+    image: "/assets/cars/Range Rover Autobiography/Range_Rover_Autobiography_10.jpg",
+    alt: "Santorini Black Range Rover Autobiography rear three-quarter at Optimum Detailerz",
+    href: "/showroom",
+    spanClass: "md:col-span-7",
+    aspectClass: "aspect-[4/5] sm:aspect-[16/10]",
+    imgPos: "object-[center_45%]",
   },
 ];
 
 export function ResultsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      const intro = el.querySelector("[data-results-intro]");
+      const banner = el.querySelector("[data-results-banner]");
+      const cards = el.querySelectorAll("[data-results-card]");
+
+      if (intro) {
+        gsap.fromTo(
+          intro,
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: el,
+              start: "top 86%",
+              once: true,
+            },
+          }
+        );
+      }
+
+      if (banner) {
+        gsap.fromTo(
+          banner,
+          { clipPath: "inset(6% 0% 0% 0%)", opacity: 0.4 },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            opacity: 1,
+            duration: 0.7,
+            ease: "power3.out",
+            clearProps: "clipPath,opacity",
+            scrollTrigger: {
+              trigger: banner,
+              start: "top 88%",
+              once: true,
+            },
+          }
+        );
+      }
+
+      if (cards.length > 0) {
+        gsap.fromTo(
+          cards,
+          { opacity: 0, y: 22, clipPath: "inset(6% 0% 0% 0%)" },
+          {
+            opacity: 1,
+            y: 0,
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 0.65,
+            stagger: 0.1,
+            ease: "power3.out",
+            clearProps: "transform,opacity,clipPath",
+            scrollTrigger: {
+              trigger: cards[0],
+              start: "top 88%",
+              once: true,
+            },
+          }
+        );
+      }
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="relative w-full bg-obsidian pt-[clamp(80px,6vw,120px)] pb-[clamp(120px,10vw,180px)] overflow-hidden border-t border-white/5">
+    <section
+      ref={sectionRef}
+      id="results"
+      className="relative w-full bg-[#090A0B] py-16 md:py-24 lg:py-[clamp(88px,8vw,136px)] overflow-hidden border-t border-white/10"
+    >
       <Container className="px-4 sm:px-6 md:px-8">
-        
-        <div className="flex flex-col gap-16 md:gap-24 w-full">
-          
+        <div className="flex flex-col gap-12 md:gap-16 w-full">
           {/* Block A: Editorial Hero Intro with Real Workshop Photography */}
-          <div className="flex flex-col xl:flex-row w-full items-center gap-12 xl:gap-20">
-            
+          <div className="flex flex-col xl:flex-row w-full items-center gap-10 xl:gap-16">
             {/* Left Intro — 42% */}
-            <div className="w-full xl:w-[42%] flex flex-col justify-center">
-              <div className="flex items-center gap-4 mb-6 md:mb-8">
-                <div className="w-8 h-[1px] bg-orange-brand" />
-                <span className="text-[11px] md:text-[12px] font-bold uppercase tracking-[0.2em] text-orange-brand">
-                  Verified Portfolio
-                </span>
-              </div>
-              
-              <h2 className="font-display font-normal text-soft-white leading-[1.08] mb-6 md:mb-8 text-[clamp(40px,4.8vw,68px)] tracking-tight text-balance">
-                Surface clarity<br />
-                revealed under<br />
-                <span className="text-gold-brand">inspection light.</span>
+            <div
+              data-results-intro
+              className="w-full xl:w-[42%] flex flex-col justify-center"
+            >
+              <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#D99036] mb-4">
+                Verified Portfolio · Chembur Studio
+              </span>
+
+              <h2 className="font-display font-normal text-[#F7F7F5] leading-[1.08] mb-5 md:mb-6 text-[clamp(34px,4.6vw,60px)] tracking-tight text-balance">
+                Surface clarity
+                <br />
+                revealed under
+                <br />
+                <span className="text-[#D99036]">inspection light.</span>
               </h2>
-              
-              <p className="text-[15px] md:text-[16px] text-silver font-light leading-[1.75] max-w-[460px]">
+
+              <p className="text-[15px] md:text-[16px] text-[#A7A7A7] font-light leading-[1.75] max-w-[460px]">
                 No camera filters or temporary silicone glaze. Every vehicle leaves our Chembur studio with permanent paint correction, sealed edges, and true optical clarity.
               </p>
             </div>
 
             {/* Right Focal Showcase — 58% */}
-            <div className="w-full xl:w-[58%] aspect-[16/9] xl:aspect-[21/9] relative bg-carbon/50 overflow-hidden rounded-[2px] border border-white/10">
-              <Image 
-                src="/assets/cars/Audi Q8/Audi_Q8_2.webp" 
+            <div
+              data-results-banner
+              className="w-full xl:w-[58%] aspect-[16/9] xl:aspect-[21/9] relative bg-[#151719] overflow-hidden rounded-[2px] border border-white/10"
+            >
+              <Image
+                src="/assets/cars/Audi Q8/Audi_Q8_2.webp"
                 alt="Audi Q8 paint finish reflection at Optimum Detailerz Mumbai studio"
                 fill
                 sizes="(max-width: 1280px) 100vw, 58vw"
-                className="object-cover object-center opacity-90 hover:scale-[1.02] transition-transform duration-700 ease-out"
+                className="object-cover object-center opacity-95"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/30 to-transparent w-full xl:w-1/3 z-10 pointer-events-none" />
-              <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent h-1/2 bottom-0 z-10 xl:hidden pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#090A0B] via-[#090A0B]/30 to-transparent w-full xl:w-1/3 z-10 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090A0B] via-transparent to-transparent h-1/2 bottom-0 z-10 xl:hidden pointer-events-none" />
+              <div className="hidden sm:flex items-center gap-2 absolute bottom-4 right-5 z-20 bg-[#090A0B]/80 backdrop-blur-sm border border-white/10 px-3 py-1 rounded-[2px]">
+                <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-[#D99036]">
+                  Audi Q8 · Studio Showcase
+                </span>
+              </div>
             </div>
           </div>
 
-          {/* Block B: Mobile Horizontal Snap Track + Desktop Staggered Grid */}
-          <div className="flex items-center justify-between md:hidden -mb-10">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-muted-silver">
+          {/* Block B: Asymmetric Editorial Gallery (Mobile Snap-Scroll, Desktop 12-Col Asymmetric Grid) */}
+          <div className="flex items-center justify-between sm:hidden -mb-7">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#A7A7A7]">
               Swipe studio deliveries →
             </span>
             <Link
               href="/showroom"
-              className="text-[10px] font-bold uppercase tracking-[0.18em] text-orange-brand"
+              className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D99036]"
             >
               View All
             </Link>
           </div>
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-2 hide-scrollbar md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-6 md:overflow-visible w-auto md:w-full">
-            {FEATURED_PROJECTS.map((item, idx) => (
+
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-4 px-4 pb-2 hide-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 md:grid-cols-12 md:gap-6 sm:overflow-visible">
+            {FEATURED_PROJECTS.map((item) => (
               <Link
-                key={idx}
+                key={item.vehicle}
                 href={item.href}
-                className={`group flex flex-col overflow-hidden relative w-[78vw] sm:w-[46vw] md:w-auto shrink-0 snap-center aspect-[4/5] bg-carbon/40 rounded-[2px] cursor-pointer border border-white/8 hover:border-orange-brand/40 transition-colors duration-300 ${
-                  item.offset ? 'lg:translate-y-8' : ''
-                }`}
+                data-results-card
+                className={`group relative flex flex-col overflow-hidden w-[80vw] sm:w-auto shrink-0 snap-center bg-[#151719] rounded-[2px] border border-white/10 hover:border-[#D99036]/65 transition-colors duration-300 ${item.spanClass} ${item.aspectClass}`}
               >
-                {/* Responsive Next.js Image */}
                 <Image
                   src={item.image}
-                  alt={`${item.title} — ${item.service} at Optimum Detailerz`}
+                  alt={item.alt}
                   fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out opacity-85 group-hover:opacity-100"
+                  sizes="(max-width: 640px) 80vw, (max-width: 1024px) 50vw, 55vw"
+                  className={`object-cover ${item.imgPos} opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-[transform,opacity] duration-500 ease-luxury will-change-transform`}
                 />
 
-                {/* Dark Vignette Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent opacity-85 group-hover:opacity-90 transition-opacity duration-300" />
-                
-                {/* Specular Top Hairline */}
-                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                {/* Editorial Vignette */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#090A0B]/95 via-[#090A0B]/30 to-transparent opacity-90 group-hover:opacity-95 transition-opacity duration-300 pointer-events-none" />
 
-                {/* Card Meta Content */}
-                <div className="relative z-10 mt-auto p-6 md:p-7 flex flex-col translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-orange-brand mb-1.5">
-                    {item.title}
+                {/* Subtle Top-Right Arrow */}
+                <div className="absolute top-4 right-4 z-10 w-8 h-8 rounded-[2px] bg-[#090A0B]/70 backdrop-blur-sm border border-white/10 group-hover:border-[#D99036]/50 flex items-center justify-center transition-colors">
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#A7A7A7] group-hover:text-[#D99036] transition-colors" />
+                </div>
+
+                {/* Meta Copy */}
+                <div className="relative z-10 mt-auto p-5 sm:p-6 md:p-7 flex flex-col">
+                  <span className="text-[10px] font-mono font-semibold uppercase tracking-[0.18em] text-[#D99036] mb-1.5">
+                    {item.category}
                   </span>
-                  <h3 className="text-[14px] md:text-[15px] font-medium text-soft-white leading-snug">
-                    {item.service}
+                  <h3 className="font-display text-[19px] sm:text-[21px] md:text-[24px] font-medium text-[#F7F7F5] leading-snug tracking-tight">
+                    {item.vehicle}
                   </h3>
                 </div>
               </Link>
             ))}
           </div>
 
-          {/* Clean Editorial Action */}
-          <div className="w-full flex justify-center pt-8">
-            <Link 
-              href="/showroom" 
-              className="group inline-flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.15em] text-soft-white hover:text-orange-brand transition-colors w-fit border-b border-white/10 hover:border-orange-brand pb-2"
+          {/* Clear Showroom CTA */}
+          <div className="w-full flex justify-center pt-2">
+            <Link
+              href="/showroom"
+              className="group inline-flex items-center gap-3 px-8 h-[48px] rounded-full border border-[#F7F7F5]/25 bg-transparent hover:border-[#D99036] hover:bg-[#D99036] text-[#F7F7F5] hover:text-[#090A0B] text-[11px] font-bold uppercase tracking-[0.16em] transition-colors duration-300"
             >
-              Browse All Studio Deliveries
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform duration-200" />
+              Explore the Complete Showroom
+              <ArrowRight className="w-4 h-4 text-[#D99036] group-hover:text-[#090A0B] group-hover:translate-x-1 transition-all duration-200" />
             </Link>
           </div>
-
         </div>
       </Container>
     </section>

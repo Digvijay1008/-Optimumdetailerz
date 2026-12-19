@@ -1,103 +1,125 @@
 "use client";
-
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 
 export function CustomCursor() {
-  const dotRef = useRef<HTMLDivElement>(null);
-  const ringRef = useRef<HTMLDivElement>(null);
-  
-  const [isHovered, setIsHovered] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
+  const [isHovering, setIsHovering] = useState(false);
+  const [isPressed, setIsPressed] = useState(false);
+  const [isPointerFine, setIsPointerFine] = useState(false);
 
-  // Position refs to avoid state updates on every frame
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
+
   const mousePos = useRef({ x: -100, y: -100 });
-  const trailingPos = useRef({ x: -100, y: -100 });
-  const requestRef = useRef<number | undefined>(undefined);
+  const ringPos = useRef({ x: -100, y: -100 });
+  const animFrameId = useRef<number | undefined>(undefined);
+  const lastTime = useRef<number>(0);
 
   useEffect(() => {
-    // Only enable custom cursor on fine pointer devices (desktop mouse)
-    if (typeof window === "undefined" || !window.matchMedia("(pointer: fine)").matches) {
-      return;
-    }
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setIsPointerFine(finePointer && !reducedMotion);
 
-    setIsVisible(true);
+    if (!finePointer || reducedMotion) return;
+
+    document.documentElement.classList.add("has-custom-cursor");
 
     const onMouseMove = (e: MouseEvent) => {
       mousePos.current = { x: e.clientX, y: e.clientY };
+      setIsVisible(true);
 
-      // Instantly update inner dot for zero lag
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(calc(${e.clientX}px - 50%), calc(${e.clientY}px - 50%), 0)`;
-      }
-
-      const target = e.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === "BUTTON" ||
-          target.tagName === "A" ||
-          target.closest("button") ||
-          target.closest("a") ||
-          target.getAttribute("role") === "button" ||
-          target.classList.contains("interactive"))
-      ) {
-        setIsHovered(true);
-      } else {
-        setIsHovered(false);
+      if (cursorRef.current) {
+        cursorRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
       }
     };
 
     const onMouseLeave = () => setIsVisible(false);
     const onMouseEnter = () => setIsVisible(true);
+    const onMouseDown = () => setIsPressed(true);
+    const onMouseUp = () => setIsPressed(false);
 
-    window.addEventListener("mousemove", onMouseMove);
-    document.addEventListener("mouseleave", onMouseLeave);
-    document.addEventListener("mouseenter", onMouseEnter);
-
-    const animate = () => {
-      // Interpolate trailing position
-      trailingPos.current.x += (mousePos.current.x - trailingPos.current.x) * 0.25;
-      trailingPos.current.y += (mousePos.current.y - trailingPos.current.y) * 0.25;
-
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(calc(${trailingPos.current.x}px - 50%), calc(${trailingPos.current.y}px - 50%), 0)`;
-      }
-
-      requestRef.current = requestAnimationFrame(animate);
+    const onMouseOver = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      const isInteractive = Boolean(
+        target.closest("button, a, input, textarea, select, label, [role='button'], .interactive")
+      );
+      setIsHovering(isInteractive);
     };
 
-    requestRef.current = requestAnimationFrame(animate);
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
+    document.addEventListener("mouseleave", onMouseLeave);
+    document.addEventListener("mouseenter", onMouseEnter);
+    window.addEventListener("mousedown", onMouseDown);
+    window.addEventListener("mouseup", onMouseUp);
+    document.addEventListener("mouseover", onMouseOver, { passive: true });
+
+    const render = (now: number) => {
+      const dt = lastTime.current ? Math.min((now - lastTime.current) / 16.667, 2.5) : 1;
+      lastTime.current = now;
+      const lerp = 1 - Math.pow(1 - 0.22, dt);
+
+      ringPos.current.x += (mousePos.current.x - ringPos.current.x) * lerp;
+      ringPos.current.y += (mousePos.current.y - ringPos.current.y) * lerp;
+
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${ringPos.current.x}px, ${ringPos.current.y}px, 0) translate(-50%, -50%)`;
+      }
+
+      animFrameId.current = requestAnimationFrame(render);
+    };
+
+    animFrameId.current = requestAnimationFrame(render);
 
     return () => {
+      document.documentElement.classList.remove("has-custom-cursor");
       window.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseleave", onMouseLeave);
       document.removeEventListener("mouseenter", onMouseEnter);
-      if (requestRef.current) cancelAnimationFrame(requestRef.current);
+      window.removeEventListener("mousedown", onMouseDown);
+      window.removeEventListener("mouseup", onMouseUp);
+      document.removeEventListener("mouseover", onMouseOver);
+      if (animFrameId.current) cancelAnimationFrame(animFrameId.current);
     };
   }, []);
 
-  if (!isVisible) return null;
+  if (!isPointerFine || !isVisible) return null;
+
+  const ringScale = isPressed ? 0.85 : isHovering ? 1.35 : 1;
+  const dotScale = isPressed ? 0.75 : isHovering ? 1.4 : 1;
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden">
-      {/* Outer Smooth Trailing Precision Ring */}
       <div
         ref={ringRef}
-        className={`absolute top-0 left-0 rounded-full border border-orange-brand transition-all duration-200 ease-out ${
-          isHovered
-            ? "w-12 h-12 border-orange-brand bg-orange-brand/5 scale-110 shadow-sm shadow-orange-brand/10"
-            : "w-9 h-9 border-orange-brand/80"
-        }`}
-        style={{ transform: "translate3d(-100px, -100px, 0)" }}
-      />
+        className="fixed top-0 left-0 w-9 h-9 rounded-full will-change-transform"
+        style={{
+          transform: "translate3d(-100px, -100px, 0)",
+        }}
+      >
+        <div
+          className={`w-full h-full rounded-full border transition-[transform,border-color,background-color] duration-200 ease-luxury ${
+            isHovering
+              ? "border-orange-brand bg-orange-brand/10"
+              : "border-white/30 bg-transparent"
+          }`}
+          style={{ transform: `scale(${ringScale})` }}
+        />
+      </div>
 
-      {/* Inner Precision Orange Dot matching reference design */}
       <div
-        ref={dotRef}
-        className={`absolute top-0 left-0 rounded-full bg-orange-brand transition-[width,height,box-shadow,background-color] duration-150 ${
-          isHovered ? "w-3 h-3 shadow-[0_0_12px_#FF5C00]" : "w-2 h-2 shadow-[0_0_6px_#FF5C00]"
-        }`}
-        style={{ transform: "translate3d(-100px, -100px, 0)" }}
-      />
+        ref={cursorRef}
+        className="fixed top-0 left-0 w-2 h-2 will-change-transform"
+        style={{
+          transform: "translate3d(-100px, -100px, 0)",
+        }}
+      >
+        <div
+          className={`w-full h-full rounded-full transition-[transform,background-color] duration-150 ease-luxury ${
+            isHovering ? "bg-orange-brand" : "bg-white"
+          }`}
+          style={{ transform: `scale(${dotScale})` }}
+        />
+      </div>
     </div>
   );
 }

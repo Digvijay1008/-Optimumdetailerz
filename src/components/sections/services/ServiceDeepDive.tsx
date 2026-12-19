@@ -40,28 +40,28 @@ export function ServiceDeepDive({
   const { openConsultation } = useConsultation();
 
   return (
-    <section id={anchor} className="w-full bg-[#0d0d0e] py-24 md:py-32 border-t border-white/5">
+    <section id={anchor} className="w-full bg-[#090A0B] py-20 md:py-28 border-t border-white/10">
       <Container className="px-6 md:px-8">
         
-        <div className={`flex flex-col ${align === 'right' ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-start gap-16 lg:gap-24`}>
+        <div className={`flex flex-col ${align === 'right' ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-start gap-12 lg:gap-20`}>
           
           {/* Content Column */}
           <div className="w-full lg:w-1/2 flex flex-col">
             
             {/* Header */}
-            <div className="mb-10">
-              <span className="text-[12px] font-mono tracking-[0.2em] text-muted-silver mb-4 block">
+            <div className="mb-8">
+              <span className="text-[12px] font-mono tracking-[0.2em] text-[#D99036] mb-3 block">
                 {id}
               </span>
-              <h2 className="text-[32px] md:text-[40px] font-bold tracking-[0.1em] text-soft-white uppercase leading-[1.1] mb-4">
+              <h2 className="font-display text-[30px] md:text-[38px] font-medium tracking-tight text-[#F7F7F5] leading-[1.1] mb-3">
                 {title}
               </h2>
-              <p className="text-[18px] md:text-[22px] font-display text-silver leading-relaxed">
+              <p className="text-[17px] md:text-[20px] font-display text-[#A7A7A7] leading-relaxed">
                 {subtitle}
               </p>
             </div>
 
-            <p className="text-[15px] text-muted-silver leading-relaxed mb-12">
+            <p className="text-[15px] text-[#A7A7A7] font-light leading-relaxed mb-10">
               {description}
             </p>
 
@@ -119,7 +119,7 @@ export function ServiceDeepDive({
             {href ? (
               <Link 
                 href={href}
-                className="group inline-flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.15em] text-soft-white hover:text-orange-brand transition-colors w-fit border-b border-white/10 hover:border-orange-brand pb-2"
+                className="group inline-flex items-center gap-3 px-7 h-[46px] rounded-full bg-[#D99036] hover:bg-[#BD762D] text-[#090A0B] text-[11px] font-bold uppercase tracking-[0.15em] transition-colors w-fit"
               >
                 {linkText || `Explore ${title}`}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -127,7 +127,7 @@ export function ServiceDeepDive({
             ) : (
               <button 
                 onClick={() => consultationId && openConsultation(consultationId)}
-                className="group inline-flex items-center gap-3 text-[12px] font-bold uppercase tracking-[0.15em] text-soft-white hover:text-orange-brand transition-colors w-fit border-b border-white/10 hover:border-orange-brand pb-2"
+                className="group inline-flex items-center gap-3 px-7 h-[46px] rounded-full bg-[#D99036] hover:bg-[#BD762D] text-[#090A0B] text-[11px] font-bold uppercase tracking-[0.15em] transition-colors w-fit"
               >
                 Discuss {title}
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -138,7 +138,7 @@ export function ServiceDeepDive({
 
           {/* Image Column */}
           <div className="w-full lg:w-1/2">
-            <div className="relative aspect-[4/5] w-full overflow-hidden bg-carbon/20">
+            <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#151719] rounded-[2px] border border-white/10">
               <img 
                 src={image} 
                 alt={title}

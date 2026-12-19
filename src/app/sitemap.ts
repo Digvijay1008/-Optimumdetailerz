@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/showroom', changeFrequency: 'weekly', priority: 0.85 },
     { path: '/transparency', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/blog', changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/contact', changeFrequency: 'monthly', priority: 0.8 },
   ];
 
   const blogRoutes = BLOG_POSTS.map((post) => ({

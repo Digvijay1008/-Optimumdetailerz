@@ -4,20 +4,20 @@ import { buildBreadcrumbSchema, buildWebPageSchema } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: "Mumbai Car Detailing & PPF Showroom | Optimum Detailerz",
-  description: "Verified luxury car deliveries in Mumbai — Rolls-Royce, Range Rover, Mercedes-Benz, BMW, Audi, MINI & MG protected at our Chembur studio.",
+  description: "Verified luxury car deliveries in Mumbai — Range Rover, Mercedes-Benz, BMW, Audi, MINI, MG & more protected at our Chembur studio.",
   alternates: {
     canonical: "/showroom",
   },
   openGraph: {
     title: "Mumbai Car Detailing & PPF Showroom | Optimum Detailerz",
-    description: "Verified luxury car deliveries in Mumbai — Rolls-Royce, Range Rover, Mercedes-Benz, BMW, Audi, MINI & MG protected at our Chembur studio.",
+    description: "Verified luxury car deliveries in Mumbai — Range Rover, Mercedes-Benz, BMW, Audi, MINI, MG & more protected at our Chembur studio.",
     url: "/showroom",
     images: [
       {
-        url: "/assets/cars/Rolls%20Royce%20to/Rolls_Royce_to_4.jpg",
+        url: "/assets/cars/porsche%20audi%20ferrari/porsche_audi_ferrari_19.jpg",
         width: 1200,
         height: 800,
-        alt: "Optimum Detailerz Mumbai Showroom — Verified Studio Deliveries",
+        alt: "Mercedes-Maybach S-Class at Optimum Detailerz Chembur Studio",
       },
     ],
   },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Mumbai Car Detailing & PPF Showroom | Optimum Detailerz",
     description: "Verified luxury car deliveries in Mumbai protected at Optimum Detailerz, Chembur.",
-    images: ["/assets/cars/Rolls%20Royce%20to/Rolls_Royce_to_4.jpg"],
+    images: ["/assets/cars/porsche%20audi%20ferrari/porsche_audi_ferrari_19.jpg"],
   },
 };
 

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { CustomCursor } from "@/components/ui/CustomCursor";
 
 const outfit = localFont({
   src: "../fonts/outfit-2.woff2",
@@ -63,10 +62,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${outfit.variable} ${plusJakarta.variable}`}>
-      <body className="bg-obsidian text-soft-white font-body antialiased min-h-screen flex flex-col md:cursor-none">
+      <body className="bg-obsidian text-soft-white font-body antialiased min-h-screen flex flex-col">
         <JsonLd data={[buildWebSiteSchema(), buildLocalBusinessSchema()]} />
         <ConsultationProvider>
-          <CustomCursor />
           {children}
           <Footer />
         </ConsultationProvider>

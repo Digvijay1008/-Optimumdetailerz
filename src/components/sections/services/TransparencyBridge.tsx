@@ -22,7 +22,7 @@ export function TransparencyBridge() {
 
           <a 
             href="/transparency"
-            className="group shrink-0 inline-flex items-center justify-center gap-3 bg-white/5 border border-white/10 text-soft-white px-8 h-[52px] rounded-[4px] text-[11px] font-bold uppercase tracking-[0.1em] hover:bg-white hover:text-obsidian transition-all duration-300"
+            className="group shrink-0 inline-flex items-center justify-center gap-3 bg-white/5 border border-white/15 text-soft-white px-8 h-[52px] rounded-full text-[11px] font-bold uppercase tracking-[0.1em] hover:bg-white hover:text-obsidian transition-all duration-300"
           >
             <span>Read The Detailer's Truth</span>
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

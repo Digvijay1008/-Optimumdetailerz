@@ -44,7 +44,7 @@ export function PpfCoverage() {
             <ul className="flex flex-col gap-3 mt-auto">
               <li className="text-[12px] font-bold uppercase tracking-[0.1em] text-orange-brand border-b border-white/5 pb-2">All Painted Panels</li>
               <li className="text-[12px] font-bold uppercase tracking-[0.1em] text-muted-silver border-b border-white/5 pb-2">Maximum Value Retention</li>
-              <li className="text-[12px] font-bold uppercase tracking-[0.1em] text-muted-silver border-b border-white/5 pb-2">Seamless Appearance</li>
+              <li className="text-[12px] font-bold uppercase tracking-[0.1em] text-muted-silver border-b border-white/5 pb-2">Wrapped Panel Edges</li>
             </ul>
           </div>
 

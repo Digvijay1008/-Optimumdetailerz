@@ -1,105 +1,176 @@
 'use client';
 
-import React from 'react';
-import { ArrowRight, Phone, MessageCircle } from 'lucide-react';
-import { useConsultation } from '../providers/ConsultationProvider';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowUpRight, Mail, Phone } from 'lucide-react';
+import { Container } from '../ui/Container';
+import { Button } from '../ui/Button';
+import { WhatsAppIcon } from '../ui/WhatsAppIcon';
+import { siteConfig } from '@/data/site';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function FinalCtaSection() {
-  const { openConsultation } = useConsultation();
+  const sectionRef = useRef<HTMLElement>(null);
+
+  const whatsappNumber = siteConfig.contact.phoneRaw.replace('+', '');
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+    "Hi Optimum Detailerz, I'd like to enquire about detailing services for my car."
+  )}`;
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const ctx = gsap.context(() => {
+      const intro = el.querySelector('[data-cta-intro]');
+      const rows = el.querySelectorAll('[data-cta-row]');
+
+      if (intro) {
+        gsap.fromTo(
+          intro,
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 86%',
+              once: true,
+            },
+          }
+        );
+      }
+
+      if (rows.length > 0) {
+        gsap.fromTo(
+          rows,
+          { opacity: 0, y: 14 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: rows[0],
+              start: 'top 90%',
+              once: true,
+            },
+          }
+        );
+      }
+    }, el);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section className="relative w-full min-h-[65vh] md:min-h-[75vh] flex items-center justify-center overflow-hidden border-t border-white/5 bg-obsidian">
-      
-      {/* Cinematic Background */}
-      <div className="absolute inset-0 z-0">
-        <img 
-          src="/assets/cars/Audi%20Q8/Audi_Q8_1.webp" 
-          alt="Optimum Detailerz Craftsmanship"
-          className="w-full h-full object-cover object-center opacity-30 scale-105"
-        />
-        {/* Darkening Gradient */}
-        <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/80 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-transparent to-obsidian opacity-50" />
-      </div>
+    <section
+      ref={sectionRef}
+      id="contact"
+      className="relative w-full bg-[#151719] border-t border-white/10 py-16 md:py-24 lg:py-28"
+    >
+      <Container className="px-4 sm:px-6 md:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
+          {/* Left: Editorial Invitation */}
+          <div data-cta-intro className="lg:col-span-7">
+            <span className="block text-[11px] font-mono uppercase tracking-[0.22em] text-[#D99036] mb-4">
+              LET&apos;S TALK ABOUT YOUR CAR
+            </span>
+            <h2 className="font-display font-medium text-[34px] sm:text-[46px] md:text-[56px] text-[#F7F7F5] leading-[1.06] tracking-tight mb-5 text-balance">
+              Your car deserves the right care.
+            </h2>
+            <p className="text-[15px] md:text-[16px] text-[#A7A7A7] font-light leading-[1.7] max-w-xl mb-8">
+              Tell us what you drive and what you want to protect. We&apos;ll assess your needs, explain your options and recommend what&apos;s actually right for your vehicle. No unnecessary upselling.
+            </p>
+            <Button
+              variant="consultation"
+              className="w-full sm:w-auto bg-[#D99036] hover:bg-[#BD762D] text-[#090A0B] rounded-full"
+            >
+              Book Your Studio Inspection
+            </Button>
+          </div>
 
-      {/* Content */}
-      <div className="relative z-10 w-full max-w-4xl mx-auto px-6 flex flex-col items-center text-center py-20">
-        
-        {/* Eyebrow */}
-        <div className="flex items-center gap-4 mb-8 opacity-0 animate-fade-in-up" style={{ animationDelay: '100ms', animationFillMode: 'forwards' }}>
-          <div className="w-8 h-[1px] bg-orange-brand" />
-          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-orange-brand">
-            Ready when you are
-          </span>
-          <div className="w-8 h-[1px] bg-orange-brand" />
-        </div>
-
-        {/* Headline */}
-        <h2 
-          className="font-display text-[40px] md:text-[56px] lg:text-[72px] text-soft-white leading-[1.05] mb-8 tracking-tight opacity-0 animate-fade-in-up"
-          style={{ animationDelay: '300ms', animationFillMode: 'forwards' }}
-        >
-          Your car deserves<br />
-          the right protection.
-        </h2>
-
-        {/* Supporting Copy */}
-        <p 
-          className="text-[16px] md:text-[18px] text-silver font-light leading-relaxed mb-12 max-w-lg opacity-0 animate-fade-in-up"
-          style={{ animationDelay: '500ms', animationFillMode: 'forwards' }}
-        >
-          Tell us about your car. We'll help you understand what it actually needs.
-        </p>
-
-        {/* Actions */}
-        <div 
-          className="flex flex-col sm:flex-row items-center gap-6 md:gap-8 mb-16 opacity-0 animate-fade-in-up"
-          style={{ animationDelay: '700ms', animationFillMode: 'forwards' }}
-        >
-          {/* Primary CTA */}
-          <button 
-            onClick={() => openConsultation()}
-            className="group flex items-center justify-center gap-3 bg-orange-brand text-soft-white px-10 h-[56px] rounded-[4px] text-[12px] font-bold uppercase tracking-[0.1em] hover:bg-[#ff6a1a] transition-all duration-300 shadow-[0_0_40px_rgba(255,107,0,0.1)] hover:shadow-[0_0_40px_rgba(255,107,0,0.25)]"
-          >
-            <span>Book a Consultation</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </button>
-
-          {/* Secondary Actions */}
-          <div className="flex items-center gap-8">
-            <a 
-              href="https://wa.me/919795699699"
+          {/* Right: Full-Row Clickable Contact Index */}
+          <div className="lg:col-span-5 flex flex-col divide-y divide-white/10 border-y border-white/10">
+            <a
+              data-cta-row
+              href={whatsappUrl}
               target="_blank"
-              rel="noreferrer"
-              className="group flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.15em] text-silver hover:text-soft-white transition-colors"
+              rel="noopener noreferrer"
+              aria-label="Chat with Optimum Detailerz on WhatsApp"
+              className="group flex items-center justify-between gap-4 py-5 px-2 -mx-2 rounded-[2px] min-h-[76px] hover:bg-[#090A0B]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D99036] transition-colors duration-300"
             >
-              <MessageCircle className="w-4 h-4 text-[#25D366] group-hover:scale-110 transition-transform" />
-              WhatsApp Us
+              <div className="flex items-center gap-4 min-w-0">
+                <span className="w-10 h-10 rounded-full border border-white/10 bg-[#090A0B] group-hover:border-[#D99036]/60 flex items-center justify-center shrink-0 transition-colors">
+                  <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                </span>
+                <div className="min-w-0">
+                  <span className="block text-[10px] font-mono uppercase tracking-[0.2em] text-[#D99036] mb-0.5">
+                    WhatsApp
+                  </span>
+                  <span className="block font-display text-[16px] sm:text-[17px] text-[#F7F7F5] group-hover:text-[#D99036] transition-colors truncate">
+                    Chat with our detailing team.
+                  </span>
+                </div>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-[#A7A7A7] group-hover:text-[#D99036] shrink-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
-            
-            <a 
-              href="tel:+919795699699"
-              className="group flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.15em] text-silver hover:text-soft-white transition-colors"
+
+            <a
+              data-cta-row
+              href={`tel:${siteConfig.contact.phoneRaw}`}
+              aria-label={`Call Optimum Detailerz at ${siteConfig.contact.phone}`}
+              className="group flex items-center justify-between gap-4 py-5 px-2 -mx-2 rounded-[2px] min-h-[76px] hover:bg-[#090A0B]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D99036] transition-colors duration-300"
             >
-              <Phone className="w-4 h-4 group-hover:scale-110 transition-transform" />
-              Call Us
+              <div className="flex items-center gap-4 min-w-0">
+                <span className="w-10 h-10 rounded-full border border-white/10 bg-[#090A0B] group-hover:border-[#D99036]/60 flex items-center justify-center shrink-0 transition-colors">
+                  <Phone className="w-4 h-4 text-[#D99036]" />
+                </span>
+                <div className="min-w-0">
+                  <span className="block text-[10px] font-mono uppercase tracking-[0.2em] text-[#A7A7A7] group-hover:text-[#D99036] transition-colors mb-0.5">
+                    Phone
+                  </span>
+                  <span className="block font-display text-[16px] sm:text-[17px] text-[#F7F7F5] group-hover:text-[#D99036] transition-colors">
+                    {siteConfig.contact.phone}
+                  </span>
+                </div>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-[#A7A7A7] group-hover:text-[#D99036] shrink-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+
+            <a
+              data-cta-row
+              href={`mailto:${siteConfig.contact.email}`}
+              aria-label={`Email Optimum Detailerz at ${siteConfig.contact.email}`}
+              className="group flex items-center justify-between gap-4 py-5 px-2 -mx-2 rounded-[2px] min-h-[76px] hover:bg-[#090A0B]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D99036] transition-colors duration-300"
+            >
+              <div className="flex items-center gap-4 min-w-0">
+                <span className="w-10 h-10 rounded-full border border-white/10 bg-[#090A0B] group-hover:border-[#D99036]/60 flex items-center justify-center shrink-0 transition-colors">
+                  <Mail className="w-4 h-4 text-[#D99036]" />
+                </span>
+                <div className="min-w-0">
+                  <span className="block text-[10px] font-mono uppercase tracking-[0.2em] text-[#A7A7A7] group-hover:text-[#D99036] transition-colors mb-0.5">
+                    Email
+                  </span>
+                  <span className="block font-display text-[16px] sm:text-[17px] text-[#F7F7F5] group-hover:text-[#D99036] transition-colors truncate">
+                    {siteConfig.contact.email}
+                  </span>
+                </div>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-[#A7A7A7] group-hover:text-[#D99036] shrink-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
         </div>
-
-        {/* Location Metadata */}
-        <div 
-          className="flex flex-col items-center gap-3 opacity-0 animate-fade-in-up"
-          style={{ animationDelay: '900ms', animationFillMode: 'forwards' }}
-        >
-          <div className="w-[1px] h-8 bg-white/10 mb-2" />
-          <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-muted-silver">
-            Chembur · Mumbai
-          </span>
-        </div>
-
-      </div>
-
+      </Container>
     </section>
   );
 }

@@ -1,63 +1,76 @@
-'use client';
-
-import React from 'react';
-import { ArrowRight } from 'lucide-react';
-import { useConsultation } from '../providers/ConsultationProvider';
-import { cn } from '@/lib/utils';
+"use client";
+import React from "react";
+import { cn } from "@/lib/utils";
+import { ArrowRight } from "lucide-react";
+import { useConsultation } from "@/components/providers/ConsultationProvider";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'text' | 'consultation';
+  variant?: "primary" | "secondary" | "text" | "consultation";
   href?: string;
+  children?: React.ReactNode;
+  className?: string;
+  serviceName?: string;
   icon?: boolean;
 }
 
-export const Button = React.forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(
-  ({ className, variant = 'primary', href, icon = true, children, ...props }, ref) => {
-    const { openConsultation } = useConsultation();
+export function Button({
+  variant = "primary",
+  href,
+  children,
+  className,
+  onClick,
+  serviceName,
+  icon = true,
+  ...props
+}: ButtonProps) {
+  const { openConsultation } = useConsultation();
 
-    const baseStyles = "inline-flex items-center justify-center gap-3 text-[11px] font-bold uppercase tracking-[0.1em] transition-all duration-300";
-    
-    // We ensure comfortable touch target minimum heights for standard buttons
-    const variants = {
-      primary: "bg-orange-brand text-soft-white px-8 min-h-[44px] md:h-[52px] rounded-[4px] hover:bg-orange-hover shadow-sm",
-      secondary: "bg-white/5 border border-white/10 text-white px-8 min-h-[44px] md:h-[52px] rounded-[4px] hover:bg-white/10",
-      text: "text-soft-white hover:text-silver bg-transparent p-0 min-h-[44px] md:min-h-0",
-      consultation: "bg-orange-brand text-soft-white px-8 min-h-[44px] md:h-[52px] rounded-[4px] hover:bg-orange-hover shadow-sm",
-    };
+  const baseStyles =
+    "group inline-flex items-center justify-center font-medium transition-[background-color,border-color,color,transform,opacity] duration-300 ease-luxury active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-brand focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian disabled:opacity-50 disabled:pointer-events-none";
 
-    const combinedClassName = cn(baseStyles, variants[variant], className);
+  const variants = {
+    primary:
+      "bg-soft-white text-obsidian hover:bg-white px-7 py-3.5 text-[13px] font-semibold tracking-[0.06em] rounded-full min-h-[46px]",
+    secondary:
+      "border border-white/20 bg-transparent text-soft-white hover:border-soft-white hover:bg-white/[0.04] px-7 py-3.5 text-[13px] font-medium tracking-[0.06em] rounded-full min-h-[46px]",
+    text:
+      "text-silver hover:text-soft-white px-0 py-2 text-[13px] font-medium tracking-[0.04em] border-b border-white/20 hover:border-soft-white min-h-[44px]",
+    consultation:
+      "bg-soft-white text-obsidian hover:bg-white px-7 py-3.5 text-[13px] font-semibold tracking-[0.06em] rounded-full min-h-[46px]",
+  };
 
-    const content = (
-      <>
-        <span>{children || (variant === 'consultation' ? 'Book a Consultation' : '')}</span>
-        {icon && <ArrowRight className={cn("w-3.5 h-3.5", variant === 'text' ? "text-orange-brand group-hover:translate-x-1 transition-transform duration-300" : "group-hover:translate-x-1 transition-transform")} />}
-      </>
-    );
-
-    if (href) {
-      return (
-        <a 
-          href={href} 
-          className={cn("group", combinedClassName)} 
-          ref={ref as React.Ref<HTMLAnchorElement>}
-          {...(props as any)}
-        >
-          {content}
-        </a>
-      );
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (variant === "consultation" && !onClick) {
+      openConsultation(serviceName);
+    } else if (onClick) {
+      onClick(e);
     }
+  };
 
+  const content = (
+    <>
+      <span>{variant === "consultation" && !children ? "Book consultation" : children}</span>
+      {icon && (
+        <ArrowRight className="w-4 h-4 ml-2.5 transition-transform duration-300 ease-luxury group-hover:translate-x-1" />
+      )}
+    </>
+  );
+
+  if (href) {
     return (
-      <button 
-        ref={ref as React.Ref<HTMLButtonElement>}
-        className={cn("group", combinedClassName)} 
-        onClick={variant === 'consultation' ? (e) => { openConsultation(); if (props.onClick) props.onClick(e as any); } : props.onClick}
-        {...props}
-      >
+      <a href={href} className={cn(baseStyles, variants[variant], className)}>
         {content}
-      </button>
+      </a>
     );
   }
-);
 
-Button.displayName = 'Button';
+  return (
+    <button
+      onClick={handleClick}
+      className={cn(baseStyles, variants[variant], className)}
+      {...props}
+    >
+      {content}
+    </button>
+  );
+}

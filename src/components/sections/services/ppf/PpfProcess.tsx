@@ -5,7 +5,7 @@ const PROCESS_STEPS = [
   {
     id: '01',
     title: 'Inspect & Wash',
-    description: 'Thorough evaluation of the paintwork followed by a meticulous decontamination wash.'
+    description: 'Thorough paint evaluation followed by a multi-stage decontamination wash.'
   },
   {
     id: '02',
@@ -20,7 +20,7 @@ const PROCESS_STEPS = [
   {
     id: '04',
     title: 'Installation',
-    description: 'The PPF is meticulously laid down, utilizing slip solutions to precisely align and squeegee out moisture.'
+    description: 'The PPF is aligned carefully with slip solution and squeegeed cleanly to remove trapped moisture.'
   },
   {
     id: '05',
@@ -45,7 +45,7 @@ export function PpfProcess() {
           </div>
           <div className="md:w-[400px]">
             <p className="text-[14px] text-muted-silver leading-relaxed">
-              Proper installation is just as important as the film itself. Our process ensures maximum adhesion, minimal visible edges, and a flawless finish.
+              Proper installation is just as important as the film itself. Our process ensures strong adhesion, tucked panel edges, and a clean finish.
             </p>
           </div>
         </div>

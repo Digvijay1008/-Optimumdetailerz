@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { useConsultation } from '@/components/providers/ConsultationProvider';
 
 export function CoatingsFinalCta() {
@@ -23,7 +24,7 @@ export function CoatingsFinalCta() {
         <div className="flex flex-col sm:flex-row items-center gap-6">
           <button 
             onClick={() => openConsultation('Ceramic')}
-            className="group flex items-center justify-center gap-3 bg-orange-brand text-soft-white px-10 h-[56px] rounded-[4px] text-[12px] font-bold uppercase tracking-[0.1em] hover:bg-[#ff6a1a] transition-all duration-300 shadow-[0_0_40px_rgba(255,107,0,0.1)] hover:shadow-[0_0_40px_rgba(255,107,0,0.25)]"
+            className="group flex items-center justify-center gap-3 bg-[#D99036] text-[#090A0B] px-10 h-[54px] rounded-full text-[12px] font-bold uppercase tracking-[0.1em] hover:bg-[#BD762D] transition-all duration-300"
           >
             <span>Discuss Coatings</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -35,7 +36,7 @@ export function CoatingsFinalCta() {
             rel="noreferrer"
             className="group flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.15em] text-silver hover:text-soft-white transition-colors"
           >
-            <MessageCircle className="w-4 h-4 text-[#25D366] group-hover:scale-110 transition-transform" />
+            <WhatsAppIcon className="w-4 h-4 text-[#25D366] group-hover:scale-110 transition-transform" />
             WhatsApp Optimum
           </a>
         </div>

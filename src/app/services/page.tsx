@@ -70,7 +70,7 @@ export default function ServicesPage() {
           anchor="ppf"
           title="Paint Protection Film"
           subtitle="Physical protection for the paintwork you want to preserve."
-          description="A self-healing, virtually invisible urethane film that acts as a sacrificial barrier against rock chips, scratches, and physical abrasion. We utilize BASF RODIM R3 Pro and R-Star systems for unmatched optical clarity and longevity."
+          description="A self-healing urethane film that acts as a sacrificial barrier against stone chips, light scrapes, and road abrasion. We use BASF RODIM R3 Pro and R-Star systems built for clean optical clarity without yellowing or edge lifting."
           bestFor={[
             'New vehicles seeking factory finish preservation',
             'Highway-driven and track cars',
@@ -96,8 +96,8 @@ export default function ServicesPage() {
           id="02"
           anchor="coatings"
           title="Ceramic / Graphene Protection"
-          subtitle="Unmatched gloss. Superior maintenance."
-          description="A semi-permanent liquid polymer that bonds to the paint on a molecular level. It creates an intensely glossy, hydrophobic surface that repels water, dirt, and environmental contaminants. We use DE+ Graphene+ 10H and ONYX coatings."
+          subtitle="Deep gloss and easier routine washing."
+          description="A semi-permanent liquid polymer that bonds directly to your clearcoat, adding deep gloss while helping water, grime, and bird droppings wash off safely. We use DE+ Graphene+ 10H and ONYX coatings."
           bestFor={[
             'Vehicles needing easier maintenance',
             'Owners looking for extreme, mirror-like gloss',
@@ -149,8 +149,8 @@ export default function ServicesPage() {
           id="04"
           anchor="detailing"
           title="Detailing / Restoration"
-          subtitle="Meticulous care for every surface."
-          description="Beyond the exterior paint. We perform deep interior rejuvenation, leather conditioning, engine bay detailing, and meticulous cleaning of every intricate surface. This is detailing in its purest form."
+          subtitle="Deep cleaning for cabin, leather, and trim."
+          description="Beyond the exterior paint. We perform thorough interior deep cleaning, leather conditioning, engine bay degreasing, and trim restoration—bringing neglected surfaces back to a clean, factory-correct finish without greasy dressings."
           bestFor={[
             'Cars needing an annual deep clean',
             'Interior stains, odors, or neglected leather',

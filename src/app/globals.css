@@ -13,15 +13,16 @@
   --section-space-lg: clamp(96px, 8vw, 144px);
   --section-space-md: clamp(72px, 6vw, 112px);
 
-  /* Existing Colors */
-  --bg-obsidian: #0b0b0c;
-  --bg-carbon: #141416;
-  --bg-elevated: #1a1a1d;
-  --text-main: #f4f4f2;
-  --text-muted: #a6a6a6;
-  --text-subtle: #707075;
-  --accent-orange: #ff5c00;
-  --accent-gold: #d4af37;
+  /* Graphite Atelier + Brushed Champagne + Chalk Break */
+  --bg-obsidian: #0f1215;
+  --bg-carbon: #161a1f;
+  --bg-elevated: #1e2329;
+  --bg-chalk: #eeede8;
+  --text-main: #f4f3ef;
+  --text-muted: #a8aeb6;
+  --text-subtle: #7e858f;
+  --accent-orange: #c45a2c;
+  --accent-gold: #c5a56a;
 }
 
 * {
@@ -33,12 +34,17 @@ body {
   background-color: var(--bg-obsidian);
   color: var(--text-main);
   font-family: var(--font-plus-jakarta), sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   scroll-padding-top: var(--nav-offset);
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
 }
 
 /* Custom subtle scrollbar */

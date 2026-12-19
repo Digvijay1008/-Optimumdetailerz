@@ -70,7 +70,7 @@ export function CoatingsBenefits() {
               <div className="flex items-center gap-3 mb-3">
                 <Layers className="w-4 h-4 text-gold-brand" />
                 <h3 className="text-[13px] font-bold uppercase tracking-[0.15em] text-soft-white">
-                  Molecular Cross-Linking
+                  Bonds Directly to Clearcoat
                 </h3>
               </div>
               <p className="text-[13px] text-silver font-light leading-relaxed">
