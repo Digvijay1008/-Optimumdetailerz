@@ -21,10 +21,10 @@ export function Footer() {
   )}`;
 
   const navLinkClass =
-    'inline-flex items-center min-h-[36px] py-1 text-[13px] text-[#A7A7A7] hover:text-[#D99036] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D99036] rounded-[2px] transition-colors duration-200';
+    'inline-flex items-center min-h-[44px] py-1 text-[13px] text-[#A7A7A7] hover:text-[#D99036] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D99036] rounded-[2px] transition-colors duration-200';
 
   return (
-    <footer className="relative w-full bg-[#090A0B] pt-16 md:pt-24 pb-24 md:pb-8 border-t border-white/10 overflow-hidden">
+    <footer className="relative w-full bg-[#090A0B] pt-16 md:pt-24 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-8 border-t border-white/10 overflow-hidden">
       <Container className="px-4 sm:px-6 md:px-8 relative z-10">
         <div
           className="flex flex-col lg:flex-row gap-12 lg:gap-16 mb-16 md:mb-20"
@@ -133,8 +133,7 @@ export function Footer() {
               <div className="flex flex-col gap-2">
                 <a
                   href={`tel:${siteConfig.contact.phoneRaw}`}
-                  aria-label={`Call ${siteConfig.contact.phone}`}
-                  className="group flex items-center gap-2.5 min-h-[40px] py-1 text-[13px] text-[#F7F7F5]/90 hover:text-[#D99036] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D99036] rounded-[2px] transition-colors"
+                  className="group flex items-center gap-2.5 min-h-[44px] py-1 text-[13px] text-[#F7F7F5]/90 hover:text-[#D99036] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D99036] rounded-[2px] transition-colors"
                 >
                   <Phone className="w-3.5 h-3.5 text-[#D99036] shrink-0" />
                   <span>{siteConfig.contact.phone}</span>
@@ -144,8 +143,7 @@ export function Footer() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Message Optimum Detailerz on WhatsApp"
-                  className="group flex items-center gap-2.5 min-h-[40px] py-1 text-[13px] text-[#F7F7F5]/90 hover:text-[#D99036] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D99036] rounded-[2px] transition-colors"
+                  className="group flex items-center gap-2.5 min-h-[44px] py-1 text-[13px] text-[#F7F7F5]/90 hover:text-[#D99036] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D99036] rounded-[2px] transition-colors"
                 >
                   <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
                   <span>WhatsApp Us</span>
@@ -153,8 +151,7 @@ export function Footer() {
 
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  aria-label={`Email ${siteConfig.contact.email}`}
-                  className="group flex items-center gap-2.5 min-h-[40px] py-1 text-[13px] text-[#A7A7A7] hover:text-[#D99036] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D99036] rounded-[2px] transition-colors break-all"
+                  className="group flex items-center gap-2.5 min-h-[44px] py-1 text-[13px] text-[#A7A7A7] hover:text-[#D99036] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D99036] rounded-[2px] transition-colors break-all"
                 >
                   <Mail className="w-3.5 h-3.5 text-[#D99036] shrink-0" />
                   <span>{siteConfig.contact.email}</span>
@@ -164,7 +161,6 @@ export function Footer() {
                   href={GOOGLE_MAPS_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Open Optimum Detailerz Chembur East studio in Google Maps"
                   className="group flex items-start gap-2.5 py-2 text-[12.5px] text-[#A7A7A7] hover:text-[#D99036] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D99036] rounded-[2px] leading-relaxed transition-colors"
                 >
                   <MapPin className="w-3.5 h-3.5 text-[#D99036] shrink-0 mt-1" />

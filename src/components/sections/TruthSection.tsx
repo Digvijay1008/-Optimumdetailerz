@@ -46,7 +46,7 @@ export function TruthSection() {
 
         {/* Right Warm Ivory Editorial Content */}
         <ScrollReveal className="w-full lg:w-[54%] flex flex-col justify-center py-14 lg:py-22 px-6 sm:px-10 md:px-14 lg:px-16 xl:px-20 bg-[#F0EEE8] text-[#090A0B]">
-          <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#BD762D] mb-4">
+          <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#8C5111] mb-4">
             The Detailer’s Truth
           </span>
 
@@ -78,7 +78,7 @@ export function TruthSection() {
               },
             ].map((item) => (
               <div key={item.num} className="flex items-start gap-5 py-4.5 py-5">
-                <span className="font-mono text-[12px] font-bold text-[#D99036] pt-1 shrink-0">
+                <span className="font-mono text-[12px] font-bold text-[#8C5111] pt-1 shrink-0">
                   {item.num}
                 </span>
                 <div>
@@ -117,7 +117,7 @@ export function TruthSection() {
                 <span className="font-display text-[24px] font-semibold text-[#090A0B] tracking-tight mb-1">
                   {spec.value}
                 </span>
-                <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#BD762D] mb-2">
+                <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#8C5111] mb-2">
                   {spec.label}
                 </span>
                 <p className="text-[13px] text-[#151719]/75 leading-relaxed">

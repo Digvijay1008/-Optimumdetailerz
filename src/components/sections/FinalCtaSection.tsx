@@ -25,51 +25,53 @@ export function FinalCtaSection() {
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const ctx = gsap.context(() => {
-      const intro = el.querySelector('[data-cta-intro]');
-      const rows = el.querySelectorAll('[data-cta-row]');
+    let ctx: gsap.Context | undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        io.disconnect();
+        ctx = gsap.context(() => {
+          const intro = el.querySelector('[data-cta-intro]');
+          const rows = el.querySelectorAll('[data-cta-row]');
 
-      if (intro) {
-        gsap.fromTo(
-          intro,
-          { opacity: 0, y: 18 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 86%',
-              once: true,
-            },
+          if (intro) {
+            gsap.fromTo(
+              intro,
+              { opacity: 0, y: 18 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+              }
+            );
           }
-        );
-      }
 
-      if (rows.length > 0) {
-        gsap.fromTo(
-          rows,
-          { opacity: 0, y: 14 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            stagger: 0.08,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: rows[0],
-              start: 'top 90%',
-              once: true,
-            },
+          if (rows.length > 0) {
+            gsap.fromTo(
+              rows,
+              { opacity: 0, y: 14 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.5,
+                stagger: 0.08,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+              }
+            );
           }
-        );
-      }
-    }, el);
+        }, el);
+      },
+      { rootMargin: '120px 0px', threshold: 0.05 }
+    );
 
-    return () => ctx.revert();
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      ctx?.revert();
+    };
   }, []);
 
   return (
@@ -106,7 +108,6 @@ export function FinalCtaSection() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Chat with Optimum Detailerz on WhatsApp"
               className="group flex items-center justify-between gap-4 py-5 px-2 -mx-2 rounded-[2px] min-h-[76px] hover:bg-[#090A0B]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D99036] transition-colors duration-300"
             >
               <div className="flex items-center gap-4 min-w-0">
@@ -128,7 +129,6 @@ export function FinalCtaSection() {
             <a
               data-cta-row
               href={`tel:${siteConfig.contact.phoneRaw}`}
-              aria-label={`Call Optimum Detailerz at ${siteConfig.contact.phone}`}
               className="group flex items-center justify-between gap-4 py-5 px-2 -mx-2 rounded-[2px] min-h-[76px] hover:bg-[#090A0B]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D99036] transition-colors duration-300"
             >
               <div className="flex items-center gap-4 min-w-0">
@@ -150,7 +150,6 @@ export function FinalCtaSection() {
             <a
               data-cta-row
               href={`mailto:${siteConfig.contact.email}`}
-              aria-label={`Email Optimum Detailerz at ${siteConfig.contact.email}`}
               className="group flex items-center justify-between gap-4 py-5 px-2 -mx-2 rounded-[2px] min-h-[76px] hover:bg-[#090A0B]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D99036] transition-colors duration-300"
             >
               <div className="flex items-center gap-4 min-w-0">

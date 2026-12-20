@@ -1,17 +1,19 @@
-import Image from "next/image";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Container } from "@/components/ui/Container";
 import { ArrowRight, MapPin, Calendar } from "lucide-react";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
-import { ProcessSection } from '@/components/sections/ProcessSection';
-import { ResultsSection } from '@/components/sections/ResultsSection';
 import { TruthSection } from '@/components/sections/TruthSection';
-import { InsideOptimumSection } from '@/components/sections/InsideOptimumSection';
-import { ReviewsSection } from '@/components/sections/ReviewsSection';
-import { ServicesSection } from '@/components/sections/ServicesSection';
 import { Button } from '@/components/ui/Button';
-import { FinalCtaSection } from '@/components/sections/FinalCtaSection';
+
+const ServicesSection = dynamic(() => import('@/components/sections/ServicesSection').then(m => m.ServicesSection));
+
+const ProcessSection = dynamic(() => import('@/components/sections/ProcessSection').then(m => m.ProcessSection));
+const ResultsSection = dynamic(() => import('@/components/sections/ResultsSection').then(m => m.ResultsSection));
+const InsideOptimumSection = dynamic(() => import('@/components/sections/InsideOptimumSection').then(m => m.InsideOptimumSection));
+const ReviewsSection = dynamic(() => import('@/components/sections/ReviewsSection').then(m => m.ReviewsSection));
+const FinalCtaSection = dynamic(() => import('@/components/sections/FinalCtaSection').then(m => m.FinalCtaSection));
 
 export default function Home() {
   return (
@@ -19,41 +21,33 @@ export default function Home() {
       <Navbar />
 
       <main>
-        <section className="relative w-full min-h-[100dvh] flex flex-col justify-between overflow-hidden bg-[#0A0C0E] pt-[var(--nav-offset)]">
-          {/* Full-Bleed Glossy BMW M-Series Studio Hero (Desktop Landscape + Mobile Portrait) */}
-          <div className="absolute inset-0 z-0 bg-[#0A0C0E]">
-            {/* Desktop Widescreen Image */}
-            <Image
-              src="/assets/hero/bmw-m-series-studio.webp"
-              alt="Glossy black BMW M-Series inside Optimum Detailerz detailing studio in Chembur East, Mumbai"
-              fill
-              priority
-              sizes="100vw"
-              className="hidden md:block object-cover object-[68%_center]"
-            />
-            {/* Mobile Portrait Image */}
-            <Image
-              src="/assets/hero/bmw-m-series-mobile.webp"
-              alt="Glossy black BMW M-Series rear tail-light inside Optimum Detailerz detailing garage in Chembur East, Mumbai"
-              fill
-              priority
-              sizes="100vw"
-              className="md:hidden object-cover object-bottom"
-            />
+        <section className="relative w-full min-h-[100dvh] flex flex-col justify-between overflow-hidden bg-[#090A0B] pt-[76px] md:pt-[var(--nav-offset)]">
+          {/* Full-Bleed Glossy BMW M-Series Studio Hero (Single Responsive Picture — Mobile downloads mobile image only) */}
+          <div className="absolute inset-0 z-0 bg-[#090A0B]">
+            <picture className="block w-full h-full">
+              <source media="(min-width: 768px)" srcSet="/assets/hero/bmw-m-series-studio.webp" />
+              <img
+                src="/assets/hero/bmw-m-series-mobile.webp"
+                alt="Glossy black BMW M-Series inside Optimum Detailerz detailing studio in Chembur East, Mumbai"
+                fetchPriority="high"
+                decoding="sync"
+                className="w-full h-full object-cover object-[center_74%] md:object-[68%_center]"
+              />
+            </picture>
             {/* Mobile vertical scrim: dark ceiling headroom for text, open car below */}
-            <div className="md:hidden absolute inset-0 bg-gradient-to-b from-[#0A0C0E]/92 via-[#0A0C0E]/68 to-transparent h-[64%]" />
-            <div className="md:hidden absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0A0C0E]/90 to-transparent" />
+            <div className="md:hidden absolute inset-0 bg-gradient-to-b from-[#090A0B]/95 via-[#090A0B]/72 to-transparent h-[68%]" />
+            <div className="md:hidden absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#090A0B]/90 to-transparent" />
             {/* Desktop directional scrims: keep BMW tail-light & bay sign vivid, text razor-sharp */}
-            <div className="hidden md:block absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#0A0C0E]/90 via-[#0A0C0E]/45 to-transparent" />
-            <div className="hidden md:block absolute inset-y-0 left-0 w-[72%] lg:w-[62%] bg-gradient-to-r from-[#0A0C0E]/95 via-[#0A0C0E]/75 to-transparent" />
-            <div className="hidden md:block absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0A0C0E] via-[#0A0C0E]/70 to-transparent" />
+            <div className="hidden md:block absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#090A0B]/90 via-[#090A0B]/45 to-transparent" />
+            <div className="hidden md:block absolute inset-y-0 left-0 w-[72%] lg:w-[62%] bg-gradient-to-r from-[#090A0B]/95 via-[#090A0B]/75 to-transparent" />
+            <div className="hidden md:block absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#090A0B] via-[#090A0B]/70 to-transparent" />
           </div>
 
           {/* Main Hero Content */}
-          <Container className="relative z-10 w-full flex-1 flex items-start md:items-center pt-5 pb-36 md:py-20">
+          <Container className="relative z-10 w-full flex-1 flex items-start md:items-center pt-4 pb-28 md:py-20">
             <div className="flex flex-col max-w-[610px] w-full">
               {/* Location + Official Google G Rating Anchor */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[12px] sm:text-[13px] font-medium text-soft-white/90 mb-5 md:mb-6">
+              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[11.5px] sm:text-[13px] font-medium text-soft-white/90 mb-4 md:mb-6">
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-[#D4AF5A]" />
                   <span>Chembur East, Mumbai</span>
@@ -87,21 +81,21 @@ export default function Home() {
               </div>
 
               {/* Headline */}
-              <h1 className="font-display italic font-semibold tracking-tight leading-[1.03] text-[38px] sm:text-[54px] lg:text-[66px] text-soft-white mb-5 md:mb-6 text-balance">
+              <h1 className="font-display italic font-semibold tracking-tight leading-[1.06] sm:leading-[1.03] text-[34px] sm:text-[54px] lg:text-[66px] text-soft-white mb-4 md:mb-6 text-balance">
                 Perfection begins<br />
                 <span className="text-[#D4AF5A]">where the showroom ends.</span>
               </h1>
 
               {/* Supporting Copy */}
-              <p className="text-[14px] sm:text-[17px] text-[#C8CDD3] font-normal leading-[1.6] max-w-[490px] mb-7 md:mb-9">
+              <p className="text-[13.5px] sm:text-[17px] text-[#C8CDD3] font-normal leading-[1.6] max-w-[340px] sm:max-w-[490px] mb-5 md:mb-9">
                 Premium Paint Protection Film, Ceramic Coatings &amp; Paint Correction for luxury and everyday cars in Mumbai.
               </p>
 
               {/* Reference-Matched Dual CTAs (Stacked full-width on mobile, side-by-side on desktop) */}
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 w-full sm:w-auto">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5 w-full sm:w-auto">
                 <Link
                   href="/services"
-                  className="inline-flex items-center justify-center gap-2.5 h-[48px] px-7 rounded-full bg-[#D4AF5A] hover:bg-[#E0BE6F] text-[#111315] text-[13px] sm:text-[14px] font-semibold tracking-[0.01em] transition-[background-color,transform] duration-200 active:scale-[0.98]"
+                  className="inline-flex items-center justify-center gap-2.5 h-[46px] sm:h-[48px] px-6 sm:px-7 rounded-full bg-[#D4AF5A] hover:bg-[#E0BE6F] text-[#111315] text-[13px] sm:text-[14px] font-semibold tracking-[0.01em] transition-[background-color,transform] duration-200 active:scale-[0.98]"
                 >
                   Explore Our Services
                   <ArrowRight className="w-4 h-4" />
@@ -109,7 +103,7 @@ export default function Home() {
                 <Button
                   variant="consultation"
                   icon={false}
-                  className="w-full sm:w-auto h-[48px] px-7 rounded-full border border-white/30 bg-[#0F1215]/70 backdrop-blur-sm text-soft-white hover:bg-white/10 hover:border-white/45 text-[13px] sm:text-[14px] font-medium"
+                  className="w-full sm:w-auto h-[46px] sm:h-[48px] px-6 sm:px-7 rounded-full border border-white/30 bg-[#090A0B]/70 backdrop-blur-sm text-soft-white hover:bg-white/10 hover:border-white/45 text-[13px] sm:text-[14px] font-medium"
                 >
                   <span className="inline-flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-soft-white/85" strokeWidth={1.6} />
@@ -119,15 +113,15 @@ export default function Home() {
               </div>
 
               {/* Mobile Compact Proof Row (2 items, clean & uncrowded) */}
-              <div className="grid grid-cols-2 gap-6 max-w-[300px] mt-7 pt-5 border-t border-white/15 md:hidden">
+              <div className="grid grid-cols-2 gap-4 max-w-full sm:max-w-[320px] mt-5 pt-4 border-t border-white/15 md:hidden">
                 <div>
-                  <div className="font-display text-[17px] font-semibold text-soft-white leading-tight">
+                  <div className="font-display text-[16px] font-semibold text-soft-white leading-tight">
                     <AnimatedCounter end={300} suffix="+" />
                   </div>
                   <div className="text-[11px] text-silver mt-0.5">Vehicles Detailed</div>
                 </div>
-                <div className="pl-5 border-l border-white/15">
-                  <div className="font-display text-[17px] font-semibold text-soft-white leading-tight">9+ Years</div>
+                <div className="pl-4 border-l border-white/15">
+                  <div className="font-display text-[16px] font-semibold text-soft-white leading-tight">9+ Years</div>
                   <div className="text-[11px] text-silver mt-0.5">Experience</div>
                 </div>
               </div>

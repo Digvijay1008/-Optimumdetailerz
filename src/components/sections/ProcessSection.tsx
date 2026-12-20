@@ -137,26 +137,33 @@ export function ProcessSection() {
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        header,
-        { opacity: 0, y: 20 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.6,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 86%",
-            once: true,
-          },
-        }
-      );
-    }, el);
+    let ctx: gsap.Context | undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        io.disconnect();
+        ctx = gsap.context(() => {
+          gsap.fromTo(
+            header,
+            { opacity: 0, y: 20 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.6,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+            }
+          );
+        }, el);
+      },
+      { rootMargin: "120px 0px", threshold: 0.05 }
+    );
 
-    return () => ctx.revert();
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      ctx?.revert();
+    };
   }, []);
 
   // Bidirectional stage crossfade + subtle photo opacity/scale reveal on user selection
@@ -314,7 +321,7 @@ export function ProcessSection() {
                     type="button"
                     onClick={goPrev}
                     aria-label="Previous stage"
-                    className="w-9 h-9 rounded-full border border-white/15 bg-[#090A0B] text-[#F7F7F5] hover:border-[#D99036] hover:text-[#D99036] flex items-center justify-center transition-colors"
+                    className="w-11 h-11 rounded-full border border-white/15 bg-[#090A0B] text-[#F7F7F5] hover:border-[#D99036] hover:text-[#D99036] flex items-center justify-center transition-colors"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
@@ -322,7 +329,7 @@ export function ProcessSection() {
                     type="button"
                     onClick={() => setIsPaused((p) => !p)}
                     aria-label={isPaused ? "Resume auto-play" : "Pause auto-play"}
-                    className="w-9 h-9 rounded-full border border-white/15 bg-[#090A0B] text-[#A7A7A7] hover:border-[#D99036] hover:text-[#D99036] flex items-center justify-center transition-colors"
+                    className="w-11 h-11 rounded-full border border-white/15 bg-[#090A0B] text-[#A7A7A7] hover:border-[#D99036] hover:text-[#D99036] flex items-center justify-center transition-colors"
                   >
                     {isPaused ? (
                       <Play className="w-3.5 h-3.5" />
@@ -334,7 +341,7 @@ export function ProcessSection() {
                     type="button"
                     onClick={goNext}
                     aria-label="Next stage"
-                    className="w-9 h-9 rounded-full border border-white/15 bg-[#090A0B] text-[#F7F7F5] hover:border-[#D99036] hover:text-[#D99036] flex items-center justify-center transition-colors"
+                    className="w-11 h-11 rounded-full border border-white/15 bg-[#090A0B] text-[#F7F7F5] hover:border-[#D99036] hover:text-[#D99036] flex items-center justify-center transition-colors"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>

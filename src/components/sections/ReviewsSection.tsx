@@ -69,51 +69,53 @@ export function ReviewsSection() {
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const ctx = gsap.context(() => {
-      const header = el.querySelector('[data-reviews-header]');
-      const cards = el.querySelectorAll('[data-review-card]');
+    let ctx: gsap.Context | undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        io.disconnect();
+        ctx = gsap.context(() => {
+          const header = el.querySelector('[data-reviews-header]');
+          const cards = el.querySelectorAll('[data-review-card]');
 
-      if (header) {
-        gsap.fromTo(
-          header,
-          { opacity: 0, y: 18 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 86%',
-              once: true,
-            },
+          if (header) {
+            gsap.fromTo(
+              header,
+              { opacity: 0, y: 18 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+              }
+            );
           }
-        );
-      }
 
-      if (cards.length > 0) {
-        gsap.fromTo(
-          cards,
-          { opacity: 0, y: 18 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.55,
-            stagger: 0.08,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: cards[0],
-              start: 'top 88%',
-              once: true,
-            },
+          if (cards.length > 0) {
+            gsap.fromTo(
+              cards,
+              { opacity: 0, y: 18 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.55,
+                stagger: 0.08,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+              }
+            );
           }
-        );
-      }
-    }, el);
+        }, el);
+      },
+      { rootMargin: '120px 0px', threshold: 0.05 }
+    );
 
-    return () => ctx.revert();
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      ctx?.revert();
+    };
   }, []);
 
   return (
@@ -280,7 +282,7 @@ export function ReviewsSection() {
             href={GOOGLE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#A7A7A7] hover:text-[#BD762D] transition-colors border-b border-white/15 hover:border-[#D99036] pb-1"
+            className="group inline-flex items-center gap-2 min-h-[44px] text-[11px] font-bold uppercase tracking-[0.14em] text-[#A7A7A7] hover:text-[#BD762D] transition-colors border-b border-white/15 hover:border-[#D99036] pb-1"
           >
             Write a Google Review
             <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
@@ -302,7 +304,7 @@ function ReviewCard({ review }: { review: (typeof REVIEWS)[0] }) {
   return (
     <article className="h-full bg-[#151719] border border-white/10 rounded-[2px] p-7 md:p-8 flex flex-col hover:border-[#D99036]/45 transition-colors duration-300">
       {/* 5-Star Rating */}
-      <div className="flex items-center gap-1 mb-6" aria-label="5 out of 5 stars">
+      <div role="img" aria-label="5 out of 5 stars" className="flex items-center gap-1 mb-6">
         {[1, 2, 3, 4, 5].map((star) => (
           <Star key={star} className="w-4 h-4 text-[#D99036] fill-[#D99036]" />
         ))}

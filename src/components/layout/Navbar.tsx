@@ -10,6 +10,7 @@ import {
   ArrowRight,
   Phone,
   ChevronDown,
+  Calendar,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { siteConfig } from "@/data/site";
@@ -189,10 +190,10 @@ export function Navbar() {
           </nav>
 
           {/* RIGHT PILL CTA + MOBILE MENU TRIGGER */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             <button
               onClick={() => openConsultation()}
-              className="group inline-flex items-center gap-2 px-3.5 sm:px-5 h-9 sm:h-[42px] rounded-full border border-[#D99036]/80 bg-[#D99036]/[0.08] hover:bg-[#D99036] text-[#F7F7F5] hover:text-[#090A0B] text-[11px] sm:text-[13px] font-medium tracking-[0.02em] whitespace-nowrap transition-[background-color,color,border-color,transform] duration-300 ease-luxury active:scale-[0.98]"
+              className="group inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 h-11 sm:h-[42px] rounded-full border border-[#D99036]/80 bg-[#D99036]/[0.08] hover:bg-[#D99036] text-[#F7F7F5] hover:text-[#090A0B] text-[11px] sm:text-[13px] font-medium tracking-[0.02em] whitespace-nowrap transition-[background-color,color,border-color,transform] duration-300 ease-luxury active:scale-[0.98]"
             >
               <span className="sm:hidden">Book Visit</span>
               <span className="hidden sm:inline">Book a Consultation</span>
@@ -204,7 +205,7 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? "Close menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full border border-white/15 bg-[#151719]/80 text-[#F7F7F5] hover:border-[#D99036]/60 transition-colors"
+              className="lg:hidden flex items-center justify-center w-11 h-11 rounded-full border border-white/15 bg-[#151719]/80 text-[#F7F7F5] hover:border-[#D99036]/60 transition-colors"
             >
               {mobileMenuOpen ? (
                 <X className="w-5 h-5" />
@@ -218,7 +219,7 @@ export function Navbar() {
 
       {/* MOBILE SLIDE-DOWN DRAWER */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-40 bg-[#090A0B] pt-[84px] pb-28 px-6 overflow-y-auto flex flex-col justify-between">
+        <div className="lg:hidden fixed inset-0 z-[45] bg-[#090A0B] pt-[84px] pb-10 px-6 overflow-y-auto flex flex-col justify-between">
           <nav className="flex flex-col divide-y divide-white/10 border-y border-white/10">
             {[
               { label: "Home", sub: "Studio overview & protocol", href: "/" },
@@ -304,6 +305,7 @@ export function Navbar() {
             onClick={() => openConsultation()}
             className="flex items-center justify-center gap-1.5 min-h-[44px] rounded-full bg-[#D99036] text-[#090A0B] text-[12px] font-semibold active:scale-[0.98]"
           >
+            <Calendar className="w-3.5 h-3.5" />
             Book visit
           </button>
         </div>

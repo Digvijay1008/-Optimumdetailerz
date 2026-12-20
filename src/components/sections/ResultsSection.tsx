@@ -62,72 +62,74 @@ export function ResultsSection() {
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const ctx = gsap.context(() => {
-      const intro = el.querySelector("[data-results-intro]");
-      const banner = el.querySelector("[data-results-banner]");
-      const cards = el.querySelectorAll("[data-results-card]");
+    let ctx: gsap.Context | undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        io.disconnect();
+        ctx = gsap.context(() => {
+          const intro = el.querySelector("[data-results-intro]");
+          const banner = el.querySelector("[data-results-banner]");
+          const cards = el.querySelectorAll("[data-results-card]");
 
-      if (intro) {
-        gsap.fromTo(
-          intro,
-          { opacity: 0, y: 18 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            ease: "power3.out",
-            clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 86%",
-              once: true,
-            },
+          if (intro) {
+            gsap.fromTo(
+              intro,
+              { opacity: 0, y: 18 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                ease: "power3.out",
+                clearProps: "transform,opacity",
+              }
+            );
           }
-        );
-      }
 
-      if (banner) {
-        gsap.fromTo(
-          banner,
-          { clipPath: "inset(6% 0% 0% 0%)", opacity: 0.4 },
-          {
-            clipPath: "inset(0% 0% 0% 0%)",
-            opacity: 1,
-            duration: 0.7,
-            ease: "power3.out",
-            clearProps: "clipPath,opacity",
-            scrollTrigger: {
-              trigger: banner,
-              start: "top 88%",
-              once: true,
-            },
+          if (banner) {
+            gsap.fromTo(
+              banner,
+              { clipPath: "inset(6% 0% 0% 0%)", opacity: 0.4 },
+              {
+                clipPath: "inset(0% 0% 0% 0%)",
+                opacity: 1,
+                duration: 0.7,
+                ease: "power3.out",
+                clearProps: "clipPath,opacity",
+              }
+            );
           }
-        );
-      }
 
-      if (cards.length > 0) {
-        gsap.fromTo(
-          cards,
-          { opacity: 0, y: 22, clipPath: "inset(6% 0% 0% 0%)" },
-          {
-            opacity: 1,
-            y: 0,
-            clipPath: "inset(0% 0% 0% 0%)",
-            duration: 0.65,
-            stagger: 0.1,
-            ease: "power3.out",
-            clearProps: "transform,opacity,clipPath",
-            scrollTrigger: {
-              trigger: cards[0],
-              start: "top 88%",
-              once: true,
-            },
+          if (cards.length > 0) {
+            gsap.fromTo(
+              cards,
+              { opacity: 0, y: 22, clipPath: "inset(6% 0% 0% 0%)" },
+              {
+                opacity: 1,
+                y: 0,
+                clipPath: "inset(0% 0% 0% 0%)",
+                duration: 0.65,
+                stagger: 0.1,
+                ease: "power3.out",
+                clearProps: "transform,opacity,clipPath",
+                scrollTrigger: {
+                  trigger: cards[0],
+                  start: "top 88%",
+                  once: true,
+                },
+              }
+            );
           }
-        );
-      }
-    }, el);
+        }, el);
+      },
+      { rootMargin: "200px 0px", threshold: 0.05 }
+    );
 
-    return () => ctx.revert();
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      ctx?.revert();
+    };
   }, []);
 
   return (

@@ -85,64 +85,74 @@ export function ServicesSection() {
       '(prefers-reduced-motion: reduce)'
     ).matches;
 
-    const mm = gsap.matchMedia();
+    let mm: gsap.MatchMedia | undefined;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        io.disconnect();
 
-    mm.add('(min-width: 1024px)', () => {
-      const stages = container.querySelectorAll<HTMLElement>('[data-service-stage]');
+        mm = gsap.matchMedia();
+        mm.add('(min-width: 1024px)', () => {
+          const stages = container.querySelectorAll<HTMLElement>('[data-service-stage]');
 
-      stages.forEach((stage, idx) => {
-        // Active service detection — reversible when scrolling forward or backward
-        ScrollTrigger.create({
-          trigger: stage,
-          start: 'top 58%',
-          end: 'bottom 42%',
-          onEnter: () => setActiveIndex(idx),
-          onEnterBack: () => setActiveIndex(idx),
-        });
-
-        if (prefersReduced) return;
-
-        // Subtle one-time clip-path & opacity reveal
-        gsap.fromTo(
-          stage,
-          { clipPath: 'inset(6% 0% 0% 0%)', opacity: 0.35 },
-          {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            opacity: 1,
-            duration: 0.65,
-            ease: 'power3.out',
-            clearProps: 'clipPath',
-            scrollTrigger: {
+          stages.forEach((stage, idx) => {
+            ScrollTrigger.create({
               trigger: stage,
-              start: 'top 86%',
-              once: true,
-            },
-          }
-        );
+              start: 'top 58%',
+              end: 'bottom 42%',
+              onEnter: () => setActiveIndex(idx),
+              onEnterBack: () => setActiveIndex(idx),
+            });
 
-        // Restrained inner image scale settle
-        const media = stage.querySelector<HTMLElement>('[data-service-media]');
-        if (media) {
-          gsap.fromTo(
-            media,
-            { scale: 1.05 },
-            {
-              scale: 1,
-              duration: 0.7,
-              ease: 'power2.out',
-              clearProps: 'transform',
-              scrollTrigger: {
-                trigger: stage,
-                start: 'top 86%',
-                once: true,
-              },
+            if (prefersReduced) return;
+
+            gsap.fromTo(
+              stage,
+              { clipPath: 'inset(6% 0% 0% 0%)', opacity: 0.35 },
+              {
+                clipPath: 'inset(0% 0% 0% 0%)',
+                opacity: 1,
+                duration: 0.65,
+                ease: 'power3.out',
+                clearProps: 'clipPath',
+                scrollTrigger: {
+                  trigger: stage,
+                  start: 'top 86%',
+                  once: true,
+                },
+              }
+            );
+
+            const media = stage.querySelector<HTMLElement>('[data-service-media]');
+            if (media) {
+              gsap.fromTo(
+                media,
+                { scale: 1.05 },
+                {
+                  scale: 1,
+                  duration: 0.7,
+                  ease: 'power2.out',
+                  clearProps: 'transform',
+                  scrollTrigger: {
+                    trigger: stage,
+                    start: 'top 86%',
+                    once: true,
+                  },
+                }
+              );
             }
-          );
-        }
-      });
-    });
+          });
+        });
+      },
+      { rootMargin: '250px 0px' }
+    );
 
-    return () => mm.revert();
+    io.observe(container);
+
+    return () => {
+      io.disconnect();
+      mm?.revert();
+    };
   }, []);
 
   return (
@@ -437,21 +447,21 @@ export function ServicesSection() {
                       ))}
                     </ul>
 
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
                       <Link
                         href={service.link}
-                        className="group inline-flex items-center justify-center gap-2 px-6 h-[44px] rounded-full bg-[#D99036] text-[#090A0B] text-[11px] font-bold uppercase tracking-[0.15em] hover:bg-[#BD762D] transition-colors"
+                        className="group inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 h-[44px] rounded-full bg-[#D99036] text-[#090A0B] text-[11px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] hover:bg-[#BD762D] transition-colors whitespace-nowrap"
                       >
                         Explore {service.shortName}
-                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform shrink-0" />
                       </Link>
 
                       <button
                         type="button"
                         onClick={() => openConsultation(service.consultKey)}
-                        className="inline-flex items-center justify-center gap-2 px-6 h-[44px] rounded-full border border-[#F7F7F5]/25 text-[#F7F7F5] hover:border-[#F7F7F5] text-[11px] font-bold uppercase tracking-[0.15em] transition-colors"
+                        className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-6 h-[44px] rounded-full border border-[#F7F7F5]/25 text-[#F7F7F5] hover:border-[#F7F7F5] text-[11px] font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em] transition-colors whitespace-nowrap"
                       >
-                        <Calendar className="w-3.5 h-3.5 text-[#D99036]" />
+                        <Calendar className="w-3.5 h-3.5 text-[#D99036] shrink-0" />
                         Enquire
                       </button>
                     </div>

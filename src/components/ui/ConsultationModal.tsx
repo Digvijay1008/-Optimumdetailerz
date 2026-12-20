@@ -140,17 +140,18 @@ export function ConsultationModal() {
       />
 
       {/* Modal Content */}
-      <div className="relative w-full max-w-[900px] bg-carbon/40 border border-white/5 p-6 sm:p-10 md:p-16 flex flex-col max-h-[90vh] overflow-y-auto">
+      <div className="relative w-full max-w-[900px] bg-carbon/90 border border-white/10 p-5 sm:p-10 md:p-16 flex flex-col max-h-[90dvh] overflow-y-auto">
         
         {/* Header */}
-        <div className="flex justify-between items-center mb-8">
+        <div className="flex justify-between items-center mb-5 sm:mb-8">
           <div className="flex flex-col">
             <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-brand mb-1">Optimum Detailerz</span>
             <span className="text-[12px] font-medium tracking-[0.1em] text-soft-white uppercase">Book a Consultation</span>
           </div>
           <button 
             onClick={handleClose}
-            className="text-silver hover:text-orange-brand transition-colors flex items-center gap-2 group"
+            aria-label="Close consultation modal"
+            className="text-silver hover:text-orange-brand transition-colors flex items-center justify-center sm:justify-start gap-2 group min-w-[44px] min-h-[44px]"
           >
             <span className="text-[11px] font-bold uppercase tracking-[0.15em] hidden sm:block">Close</span>
             <X className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300" />
@@ -165,17 +166,17 @@ export function ConsultationModal() {
           {/* STEP 01 */}
           {step === 1 && (
             <div className="flex flex-col">
-              <h2 className="font-display text-[32px] md:text-[40px] text-soft-white leading-[1.1] mb-2">What does your car need?</h2>
-              <p className="text-silver text-[14px] md:text-[15px] font-light mb-10">Choose what you're considering. Not sure? We'll help you decide.</p>
+              <h2 className="font-display text-[26px] sm:text-[32px] md:text-[40px] text-soft-white leading-[1.1] mb-2">What does your car need?</h2>
+              <p className="text-silver text-[14px] md:text-[15px] font-light mb-6 sm:mb-10">Choose what you're considering. Not sure? We'll help you decide.</p>
               
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-10">
                 {SERVICES.map((srv, idx) => {
                   const isSelected = formData.serviceInterest === srv.id;
                   return (
                     <button
                       key={srv.id}
                       onClick={() => updateForm('serviceInterest', srv.id)}
-                      className={`relative flex flex-col p-6 text-left border transition-all duration-300 group
+                      className={`relative flex flex-col p-4 sm:p-6 text-left border transition-all duration-300 group
                         ${isSelected 
                           ? 'bg-white/5 border-orange-brand/50 shadow-[0_0_20px_rgba(255,107,0,0.05)]' 
                           : 'bg-carbon/50 border-white/5 hover:bg-white/[0.03] hover:border-orange-brand/30'
@@ -221,8 +222,7 @@ export function ConsultationModal() {
                     placeholder="e.g. BMW M340i"
                     value={formData.carModel}
                     onChange={(e) => updateForm('carModel', e.target.value)}
-                    className="w-full bg-carbon/50 border border-white/10 px-6 py-5 text-soft-white placeholder:text-white/20 focus:outline-none focus:border-orange-brand/50 transition-colors rounded-none"
-                    autoFocus
+                    className="w-full bg-carbon/50 border border-white/10 px-5 py-4 text-[16px] text-soft-white placeholder:text-white/20 focus:outline-none focus:border-orange-brand/50 transition-colors rounded-none"
                   />
                 </div>
 
@@ -247,10 +247,10 @@ export function ConsultationModal() {
                 </div>
               </div>
 
-              <div className="flex justify-between items-center">
+              <div className="flex justify-between items-center gap-3">
                 <button 
                   onClick={() => goToStep(1)}
-                  className="group flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-silver hover:text-soft-white transition-colors"
+                  className="group flex items-center gap-2 min-h-[44px] px-3 text-[11px] font-bold uppercase tracking-[0.15em] text-silver hover:text-soft-white transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
                   Back
@@ -282,18 +282,20 @@ export function ConsultationModal() {
                       required
                       value={formData.name}
                       onChange={(e) => updateForm('name', e.target.value)}
-                      className="w-full bg-carbon/50 border border-white/10 px-6 py-4 text-soft-white focus:outline-none focus:border-orange-brand/50 transition-colors rounded-none"
+                      className="w-full bg-carbon/50 border border-white/10 px-5 py-4 text-[16px] text-soft-white focus:outline-none focus:border-orange-brand/50 transition-colors rounded-none"
                     />
                   </div>
                   <div className="flex flex-col gap-3">
                     <label className="text-[11px] font-bold uppercase tracking-[0.15em] text-silver">Mobile Number</label>
                     <input 
                       type="tel"
+                      inputMode="numeric"
+                      autoComplete="tel"
                       required
                       placeholder="10-digit number"
                       value={formData.mobile}
                       onChange={(e) => updateForm('mobile', e.target.value)}
-                      className="w-full bg-carbon/50 border border-white/10 px-6 py-4 text-soft-white focus:outline-none focus:border-orange-brand/60 transition-colors rounded-[2px]"
+                      className="w-full bg-carbon/50 border border-white/10 px-5 py-4 text-[16px] text-soft-white focus:outline-none focus:border-orange-brand/60 transition-colors rounded-[2px]"
                     />
                     {phoneError && (
                       <p className="text-[12px] text-orange-brand font-medium">{phoneError}</p>
@@ -322,11 +324,11 @@ export function ConsultationModal() {
                   </div>
                 </div>
 
-                <div className="flex justify-between items-center mt-6">
+                <div className="flex flex-wrap justify-between items-center gap-3 mt-4 sm:mt-6">
                   <button 
                     type="button"
                     onClick={() => goToStep(2)}
-                    className="group flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.15em] text-silver hover:text-soft-white transition-colors"
+                    className="group flex items-center gap-2 min-h-[44px] px-3 text-[11px] font-bold uppercase tracking-[0.15em] text-silver hover:text-soft-white transition-colors"
                   >
                     <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
                     Back
@@ -334,7 +336,7 @@ export function ConsultationModal() {
                   <button
                     type="submit"
                     disabled={!formData.name || !formData.mobile}
-                    className="group inline-flex items-center justify-center gap-3 bg-white text-obsidian px-8 py-4 text-[12px] font-bold uppercase tracking-[0.15em] hover:bg-orange-brand hover:text-white transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="group inline-flex items-center justify-center gap-2.5 bg-white text-obsidian px-6 sm:px-8 h-12 text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.15em] hover:bg-orange-brand hover:text-white transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     Request Consultation
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -377,11 +379,11 @@ export function ConsultationModal() {
 
         {/* Global Escape Hatch */}
         {step !== 'success' && (
-          <div className="mt-12 pt-8 border-t border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
             <span className="text-[13px] text-silver font-light">Prefer talking directly?</span>
             <button 
               onClick={() => window.open('https://wa.me/919795699699', '_blank')}
-              className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#D99036] hover:text-soft-white transition-colors flex items-center gap-2"
+              className="min-h-[44px] text-[11px] font-bold uppercase tracking-[0.15em] text-[#D99036] hover:text-soft-white transition-colors flex items-center gap-2"
             >
               <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
               WhatsApp Optimum <ArrowRight className="w-3 h-3" />

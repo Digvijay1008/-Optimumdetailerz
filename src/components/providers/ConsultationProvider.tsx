@@ -36,7 +36,7 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
   return (
     <ConsultationContext.Provider value={{ isOpen, initialService, openConsultation, closeConsultation }}>
       {children}
-      <ConsultationModal />
+      {isOpen && <ConsultationModal />}
     </ConsultationContext.Provider>
   );
 }

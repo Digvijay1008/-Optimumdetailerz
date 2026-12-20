@@ -1,10 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -17,9 +13,9 @@ interface ScrollRevealProps {
 export function ScrollReveal({
   children,
   className = '',
-  y = 24,
+  y = 18,
   delay = 0,
-  duration = 0.75,
+  duration = 0.65,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -27,28 +23,44 @@ export function ScrollReveal({
     const el = ref.current;
     if (!el) return;
 
-    const prefersReduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    if (prefersReduced) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const ctx = gsap.context(() => {
-      gsap.from(el, {
-        y,
-        opacity: 0.01,
-        duration,
-        delay,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top 88%',
-          once: true,
-        },
-      });
-    }, el);
+    let cancelled = false;
+    let revertFn: (() => void) | undefined;
 
-    return () => ctx.revert();
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0]?.isIntersecting) return;
+        io.disconnect();
+
+        import('gsap').then(({ default: gsap }) => {
+          if (cancelled || !ref.current) return;
+          const ctx = gsap.context(() => {
+            gsap.fromTo(
+              el,
+              { y },
+              {
+                y: 0,
+                duration,
+                delay,
+                ease: 'power3.out',
+                clearProps: 'transform',
+              }
+            );
+          }, el);
+          revertFn = () => ctx.revert();
+        });
+      },
+      { rootMargin: '60px 0px', threshold: 0.05 }
+    );
+
+    io.observe(el);
+
+    return () => {
+      cancelled = true;
+      io.disconnect();
+      revertFn?.();
+    };
   }, [y, delay, duration]);
 
   return (
