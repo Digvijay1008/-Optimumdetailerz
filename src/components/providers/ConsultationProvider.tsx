@@ -1,6 +1,7 @@
 'use client';
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { captureTrackingParams } from '@/lib/leadTracking';
 
 interface ConsultationContextType {
   isOpen: boolean;
@@ -21,6 +22,10 @@ const ConsultationModal = dynamic(
 export function ConsultationProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [initialService, setInitialService] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    captureTrackingParams();
+  }, []);
 
   const openConsultation = (service?: string) => {
     setInitialService(service);

@@ -14,6 +14,7 @@ import {
 import { Container } from '@/components/ui/Container';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
 import { siteConfig } from '@/data/site';
+import { submitLeadToZoho } from '@/lib/leadTracking';
 
 const GOOGLE_MAPS_URL =
   'https://www.google.com/maps/place/Optimum+Detailerz/@19.0315175,72.8847891,17z/data=!3m1!4b1!4m6!3m5!1s0x3be7c8a5b2f8acb1:0xade4348369aef177!8m2!3d19.0315175!4d72.887364!16s%2Fg%2F11clt18wvr';
@@ -55,6 +56,7 @@ const CAR_STATUSES = [
 export function ContactView() {
   const [step, setStep] = useState<Step>(1);
   const [formData, setFormData] = useState<FormData>(INITIAL_DATA);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [phoneError, setPhoneError] = useState('');
 
   const whatsappBase = `https://wa.me/${siteConfig.contact.phoneRaw.replace('+', '')}`;
@@ -67,13 +69,24 @@ export function ContactView() {
     setFormData((prev) => ({ ...prev, [key]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleaned = formData.mobile.replace(/\s+/g, '');
     if (!/^[0-9]{10}$/.test(cleaned)) {
       setPhoneError('Please enter a valid 10-digit Indian mobile number.');
       return;
     }
+    setIsSubmitting(true);
+    await submitLeadToZoho({
+      name: formData.name,
+      mobile: cleaned,
+      carModel: formData.carModel,
+      carStatus: formData.carStatus,
+      serviceInterest: formData.serviceInterest,
+      contactPreference: formData.contactPreference,
+      sourcePage: '/contact',
+    });
+    setIsSubmitting(false);
     setStep('success');
   };
 
@@ -441,9 +454,10 @@ export function ContactView() {
                     </button>
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 px-8 h-[48px] bg-[#D99036] hover:bg-[#BD762D] text-[#090A0B] text-[11px] font-bold uppercase tracking-[0.18em] rounded-full transition-colors"
+                      disabled={isSubmitting}
+                      className="inline-flex items-center gap-2 px-8 h-[48px] bg-[#D99036] hover:bg-[#BD762D] disabled:opacity-50 text-[#090A0B] text-[11px] font-bold uppercase tracking-[0.18em] rounded-full transition-colors"
                     >
-                      Review &amp; Send
+                      {isSubmitting ? 'Saving...' : 'Review & Send'}
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>

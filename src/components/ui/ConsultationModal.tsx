@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useConsultation } from '../providers/ConsultationProvider';
 import { X, ArrowRight, ArrowLeft } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/ui/WhatsAppIcon';
+import { submitLeadToZoho } from '@/lib/leadTracking';
 
 type Step = 1 | 2 | 3 | 'success';
 
@@ -38,6 +39,7 @@ export function ConsultationModal() {
   const [step, setStep] = useState<Step>(1);
   const [formData, setFormData] = useState<FormData>(INITIAL_DATA);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [phoneError, setPhoneError] = useState('');
 
   // Body scroll lock
@@ -93,15 +95,26 @@ export function ConsultationModal() {
     setFormData(prev => ({ ...prev, [key]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     const phoneRegex = /^[0-9]{10}$/;
-    if (!phoneRegex.test(formData.mobile.replace(/\s+/g, ''))) {
+    const cleaned = formData.mobile.replace(/\s+/g, '');
+    if (!phoneRegex.test(cleaned)) {
       setPhoneError('Please enter a valid 10-digit Indian mobile number.');
       return;
     }
 
+    setIsSubmitting(true);
+    await submitLeadToZoho({
+      name: formData.name,
+      mobile: cleaned,
+      carModel: formData.carModel,
+      carStatus: formData.carStatus,
+      serviceInterest: formData.serviceInterest,
+      contactPreference: formData.contactPreference,
+    });
+    setIsSubmitting(false);
     goToStep('success');
   };
 
@@ -335,10 +348,10 @@ export function ConsultationModal() {
                   </button>
                   <button
                     type="submit"
-                    disabled={!formData.name || !formData.mobile}
+                    disabled={!formData.name || !formData.mobile || isSubmitting}
                     className="group inline-flex items-center justify-center gap-2.5 bg-white text-obsidian px-6 sm:px-8 h-12 text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.15em] hover:bg-orange-brand hover:text-white transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Request Consultation
+                    {isSubmitting ? 'Saving...' : 'Request Consultation'}
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </button>
                 </div>
