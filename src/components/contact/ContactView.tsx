@@ -261,18 +261,21 @@ export function ContactView() {
                     Choose what you&apos;re considering. Not sure? We&apos;ll help you decide after inspecting the paint.
                   </p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
                     {SERVICES.map((srv, idx) => {
                       const isSelected = formData.serviceInterest === srv.id;
                       return (
                         <button
                           key={srv.id}
                           type="button"
-                          onClick={() => updateForm('serviceInterest', srv.id)}
+                          onClick={() => {
+                            updateForm('serviceInterest', srv.id);
+                            setTimeout(() => setStep(2), 140);
+                          }}
                           className={`p-5 text-left rounded-[2px] border transition-all duration-200 ${
                             isSelected
-                              ? 'bg-[#D99036]/10 border-[#D99036]'
-                              : 'bg-[#090A0B] border-white/10 hover:border-white/30'
+                              ? 'bg-[#D99036]/15 border-[#D99036]'
+                              : 'bg-[#090A0B] border-white/10 hover:border-[#D99036]/60'
                           }`}
                         >
                           <span className="block text-[10px] font-mono tracking-[0.2em] text-[#D99036] mb-1.5">
@@ -288,16 +291,6 @@ export function ContactView() {
                       );
                     })}
                   </div>
-
-                  <button
-                    type="button"
-                    disabled={!formData.serviceInterest}
-                    onClick={() => setStep(2)}
-                    className="inline-flex items-center justify-center gap-2 px-8 h-[50px] bg-[#D99036] hover:bg-[#BD762D] disabled:opacity-40 disabled:pointer-events-none text-[#090A0B] text-[11px] font-bold uppercase tracking-[0.18em] rounded-full transition-colors"
-                  >
-                    Continue
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
                 </div>
               )}
 
@@ -338,11 +331,16 @@ export function ContactView() {
                           <button
                             key={status}
                             type="button"
-                            onClick={() => updateForm('carStatus', status)}
+                            onClick={() => {
+                              updateForm('carStatus', status);
+                              if (formData.carModel.trim().length > 0) {
+                                setTimeout(() => setStep(3), 140);
+                              }
+                            }}
                             className={`px-4 py-3 text-left text-[13px] rounded-[2px] border transition-colors ${
                               active
-                                ? 'bg-[#D99036]/10 border-[#D99036] text-[#F7F7F5]'
-                                : 'bg-[#090A0B] border-white/10 text-[#A7A7A7] hover:border-white/30'
+                                ? 'bg-[#D99036]/15 border-[#D99036] text-[#F7F7F5]'
+                                : 'bg-[#090A0B] border-white/10 text-[#A7A7A7] hover:border-[#D99036]/50 hover:text-[#F7F7F5]'
                             }`}
                           >
                             {status}

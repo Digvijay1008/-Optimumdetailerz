@@ -131,7 +131,7 @@ export function ConsultationModal() {
         <span className="text-[11px] font-mono tracking-[0.2em] text-silver">0{step} / 03</span>
         <div className="flex-1 h-[1px] bg-white/10 relative">
           <div 
-            className="absolute left-0 top-0 h-full bg-orange-brand transition-all duration-500"
+            className="absolute left-0 top-0 h-full bg-[#D99036] transition-all duration-500"
             style={{ width: `${(step / 3) * 100}%` }}
           />
         </div>
@@ -153,18 +153,18 @@ export function ConsultationModal() {
       />
 
       {/* Modal Content */}
-      <div className="relative w-full max-w-[900px] bg-carbon/90 border border-white/10 p-5 sm:p-10 md:p-16 flex flex-col max-h-[90dvh] overflow-y-auto">
+      <div className="relative w-full max-w-[900px] bg-[#151719] border border-white/10 rounded-[2px] p-5 sm:p-10 md:p-16 flex flex-col max-h-[90dvh] overflow-y-auto shadow-2xl">
         
         {/* Header */}
         <div className="flex justify-between items-center mb-5 sm:mb-8">
           <div className="flex flex-col">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-brand mb-1">Optimum Detailerz</span>
-            <span className="text-[12px] font-medium tracking-[0.1em] text-soft-white uppercase">Book a Consultation</span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D99036] mb-1">Optimum Detailerz</span>
+            <span className="text-[12px] font-medium tracking-[0.1em] text-[#F7F7F5] uppercase">Book a Consultation</span>
           </div>
           <button 
             onClick={handleClose}
             aria-label="Close consultation modal"
-            className="text-silver hover:text-orange-brand transition-colors flex items-center justify-center sm:justify-start gap-2 group min-w-[44px] min-h-[44px]"
+            className="text-[#A7A7A7] hover:text-[#D99036] transition-colors flex items-center justify-center sm:justify-start gap-2 group min-w-[44px] min-h-[44px]"
           >
             <span className="text-[11px] font-bold uppercase tracking-[0.15em] hidden sm:block">Close</span>
             <X className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300" />
@@ -179,44 +179,36 @@ export function ConsultationModal() {
           {/* STEP 01 */}
           {step === 1 && (
             <div className="flex flex-col">
-              <h2 className="font-display text-[26px] sm:text-[32px] md:text-[40px] text-soft-white leading-[1.1] mb-2">What does your car need?</h2>
-              <p className="text-silver text-[14px] md:text-[15px] font-light mb-6 sm:mb-10">Choose what you're considering. Not sure? We'll help you decide.</p>
+              <h2 className="font-display text-[26px] sm:text-[32px] md:text-[40px] text-[#F7F7F5] leading-[1.1] mb-2">What does your car need?</h2>
+              <p className="text-[#A7A7A7] text-[14px] md:text-[15px] font-light mb-6 sm:mb-10">Tap an option to continue. Not sure? We&apos;ll help you decide.</p>
               
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-6 sm:mb-10">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 mb-4">
                 {SERVICES.map((srv, idx) => {
                   const isSelected = formData.serviceInterest === srv.id;
                   return (
                     <button
                       key={srv.id}
-                      onClick={() => updateForm('serviceInterest', srv.id)}
-                      className={`relative flex flex-col p-4 sm:p-6 text-left border transition-all duration-300 group
+                      onClick={() => {
+                        updateForm('serviceInterest', srv.id);
+                        setTimeout(() => goToStep(2), 140);
+                      }}
+                      className={`relative flex flex-col p-4 sm:p-6 text-left rounded-[2px] border transition-all duration-200 group
                         ${isSelected 
-                          ? 'bg-white/5 border-orange-brand/50 shadow-[0_0_20px_rgba(255,107,0,0.05)]' 
-                          : 'bg-carbon/50 border-white/5 hover:bg-white/[0.03] hover:border-orange-brand/30'
+                          ? 'bg-[#D99036]/15 border-[#D99036]' 
+                          : 'bg-[#090A0B] border-white/10 hover:bg-[#090A0B]/80 hover:border-[#D99036]/60'
                         }
                       `}
                     >
-                      <span className="text-[10px] font-mono tracking-[0.2em] text-muted-silver mb-3">0{idx + 1}</span>
-                      <span className={`text-[13px] font-bold tracking-[0.1em] leading-tight mb-1 ${isSelected ? 'text-soft-white' : 'text-silver group-hover:text-soft-white transition-colors'}`}>{srv.label}</span>
-                      <span className={`text-[13px] font-bold tracking-[0.1em] leading-tight ${isSelected ? 'text-soft-white' : 'text-silver group-hover:text-soft-white transition-colors'}`}>{srv.short}</span>
+                      <span className="text-[10px] font-mono tracking-[0.2em] text-[#D99036] mb-2.5">0{idx + 1}</span>
+                      <span className={`text-[13px] font-bold tracking-[0.1em] leading-tight mb-1 ${isSelected ? 'text-[#F7F7F5]' : 'text-[#F7F7F5]/90 group-hover:text-[#F7F7F5] transition-colors'}`}>{srv.label}</span>
+                      <span className={`text-[13px] font-bold tracking-[0.1em] leading-tight ${isSelected ? 'text-[#D99036]' : 'text-[#A7A7A7] group-hover:text-[#D99036] transition-colors'}`}>{srv.short}</span>
                       
                       {isSelected && (
-                        <div className="absolute top-4 right-4 w-1.5 h-1.5 bg-gold-brand rounded-full" />
+                        <div className="absolute top-4 right-4 w-2 h-2 bg-[#D99036] rounded-full" />
                       )}
                     </button>
                   );
                 })}
-              </div>
-
-              <div className="flex justify-end">
-                <button
-                  disabled={!formData.serviceInterest}
-                  onClick={() => goToStep(2)}
-                  className="group inline-flex items-center justify-center gap-3 bg-white text-obsidian px-8 py-4 text-[12px] font-bold uppercase tracking-[0.15em] hover:bg-orange-brand hover:text-white transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  Continue
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
               </div>
             </div>
           )}
@@ -224,32 +216,38 @@ export function ConsultationModal() {
           {/* STEP 02 */}
           {step === 2 && (
             <div className="flex flex-col max-w-2xl">
-              <h2 className="font-display text-[32px] md:text-[40px] text-soft-white leading-[1.1] mb-2">Tell us about your car.</h2>
-              <p className="text-silver text-[14px] md:text-[15px] font-light mb-10">Just enough to help us understand what we're working with.</p>
+              <h2 className="font-display text-[26px] sm:text-[32px] md:text-[40px] text-[#F7F7F5] leading-[1.1] mb-2">Tell us about your car.</h2>
+              <p className="text-[#A7A7A7] text-[14px] md:text-[15px] font-light mb-6 sm:mb-8">Enter your car model and select its status to continue.</p>
               
-              <div className="flex flex-col gap-8 mb-10">
-                <div className="flex flex-col gap-3">
-                  <label className="text-[11px] font-bold uppercase tracking-[0.15em] text-silver">Car / Model</label>
+              <div className="flex flex-col gap-6 sm:gap-8 mb-8">
+                <div className="flex flex-col gap-2.5">
+                  <label className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#A7A7A7]">Car / Model</label>
                   <input 
                     type="text"
                     placeholder="e.g. BMW M340i"
                     value={formData.carModel}
                     onChange={(e) => updateForm('carModel', e.target.value)}
-                    className="w-full bg-carbon/50 border border-white/10 px-5 py-4 text-[16px] text-soft-white placeholder:text-white/20 focus:outline-none focus:border-orange-brand/50 transition-colors rounded-none"
+                    className="w-full bg-[#090A0B] border border-white/15 px-5 py-4 text-[16px] text-[#F7F7F5] placeholder:text-[#A7A7A7]/40 focus:outline-none focus:border-[#D99036] transition-colors rounded-[2px]"
                   />
                 </div>
 
-                <div className="flex flex-col gap-3">
-                  <label className="text-[11px] font-bold uppercase tracking-[0.15em] text-silver">Status</label>
-                  <div className="grid grid-cols-2 gap-4">
+                <div className="flex flex-col gap-2.5">
+                  <label className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#A7A7A7]">Status</label>
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
                     {['New Car', 'Existing Car'].map(status => (
                       <button
                         key={status}
-                        onClick={() => updateForm('carStatus', status)}
-                        className={`py-4 text-[12px] font-bold uppercase tracking-[0.1em] border transition-all duration-300
+                        type="button"
+                        onClick={() => {
+                          updateForm('carStatus', status);
+                          if (formData.carModel.trim().length > 0) {
+                            setTimeout(() => goToStep(3), 140);
+                          }
+                        }}
+                        className={`py-4 rounded-[2px] text-[12px] font-bold uppercase tracking-[0.1em] border transition-all duration-200
                           ${formData.carStatus === status 
-                            ? 'bg-white/5 border-orange-brand/50 text-soft-white' 
-                            : 'bg-carbon/50 border-white/5 text-silver hover:bg-white/[0.03] hover:border-orange-brand/30'
+                            ? 'bg-[#D99036]/15 border-[#D99036] text-[#F7F7F5]' 
+                            : 'bg-[#090A0B] border-white/10 text-[#A7A7A7] hover:text-[#F7F7F5] hover:border-[#D99036]/50'
                           }
                         `}
                       >
@@ -262,16 +260,18 @@ export function ConsultationModal() {
 
               <div className="flex justify-between items-center gap-3">
                 <button 
+                  type="button"
                   onClick={() => goToStep(1)}
-                  className="group flex items-center gap-2 min-h-[44px] px-3 text-[11px] font-bold uppercase tracking-[0.15em] text-silver hover:text-soft-white transition-colors"
+                  className="group flex items-center gap-2 min-h-[44px] px-3 text-[11px] font-bold uppercase tracking-[0.15em] text-[#A7A7A7] hover:text-[#F7F7F5] transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
                   Back
                 </button>
                 <button
-                  disabled={!formData.carModel || !formData.carStatus}
+                  type="button"
+                  disabled={!formData.carModel.trim() || !formData.carStatus}
                   onClick={() => goToStep(3)}
-                  className="group inline-flex items-center justify-center gap-3 bg-white text-obsidian px-8 py-4 text-[12px] font-bold uppercase tracking-[0.15em] hover:bg-orange-brand hover:text-white transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="group inline-flex items-center justify-center gap-2.5 bg-[#D99036] hover:bg-[#BD762D] text-[#090A0B] px-7 h-12 rounded-full text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.15em] transition-all duration-200 disabled:opacity-35 disabled:cursor-not-allowed"
                 >
                   Continue
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -349,7 +349,7 @@ export function ConsultationModal() {
                   <button
                     type="submit"
                     disabled={!formData.name || !formData.mobile || isSubmitting}
-                    className="group inline-flex items-center justify-center gap-2.5 bg-white text-obsidian px-6 sm:px-8 h-12 text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.15em] hover:bg-orange-brand hover:text-white transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="group inline-flex items-center justify-center gap-2.5 bg-[#D99036] hover:bg-[#BD762D] text-[#090A0B] px-6 sm:px-8 h-12 rounded-full text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.15em] transition-all duration-200 disabled:opacity-35 disabled:cursor-not-allowed"
                   >
                     {isSubmitting ? 'Saving...' : 'Request Consultation'}
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
